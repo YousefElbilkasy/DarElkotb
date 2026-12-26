@@ -19,4 +19,15 @@ public class HomePageTests(StoreApp app)
     Assert.Contains("مؤلف كتاب في علم الفلك", page.Text);
     Assert.Contains("145", page.Text);
   }
+
+  [Fact]
+  public async Task The_home_page_opens_when_no_Book_is_on_sale()
+  {
+    await app.Store.ClearBooksAsync();
+
+    var page = await app.CreateVisitor().OpenAsync("/");
+
+    Assert.Equal(HttpStatusCode.OK, page.Status);
+    Assert.Contains("لا توجد كتب معروضة للبيع حاليًا", page.Text);
+  }
 }

@@ -79,13 +79,5 @@ public class BookService(IWebHostEnvironment webHostEnvironment, UnitOfRepositor
     await repositories.SaveChangesAsync();
   }
 
-  public async Task<Book> GetAnyBook()
-  {
-    var book = await repositories.Books.GetAnyBookAsync();
-
-    if (book == null)
-      throw new InvalidOperationException("No books found");
-
-    return book;
-  }
+  public async Task<Book?> GetAnyBook() => await repositories.Books.GetAnyBookAsync();
 }

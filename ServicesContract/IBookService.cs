@@ -7,5 +7,5 @@ public interface IBookService
   Task Add(AddBookViewModel book);
   Task Update(EditBookViewModel book);
   Task Delete(int id);
-  Task<Book> GetAnyBook();
+  Task<Book?> GetAnyBook();
 }

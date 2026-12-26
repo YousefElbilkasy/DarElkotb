@@ -1,4 +1,4 @@
-﻿@model Book
+﻿@model Book?
 @{
   ViewData["Title"] = "الصفحة الرئيسية";
 }
@@ -104,37 +104,47 @@
         </div>
       </div>
       <div class="col-lg-6 d-none d-lg-block">
-        <div class="floating-card">
-          <div class="glass-card p-4 text-white">
-            <div class="d-flex align-items-center gap-4">
-              <div class="position-relative">
-                <img src="~/assets/images/books/@Model.CoverImage" alt="book"
-                     class="rounded shadow-lg" style="width:120px;height:160px;object-fit:cover;"/>
-                <div class="position-absolute top-0 start-0 bg-success text-white px-2 py-1 rounded-end"
-                     style="font-size: 0.75rem;">
-                  جديد
+        @if (Model is null)
+        {
+          <div class="glass-card p-4 text-center text-light">
+            <i class="bi bi-book fs-1 d-block mb-3"></i>
+            <p class="mb-0 fs-5">لا توجد كتب معروضة للبيع حاليًا</p>
+          </div>
+        }
+        else
+        {
+          <div class="floating-card">
+            <div class="glass-card p-4 text-white">
+              <div class="d-flex align-items-center gap-4">
+                <div class="position-relative">
+                  <img src="~/assets/images/books/@Model.CoverImage" alt="book"
+                       class="rounded shadow-lg" style="width:120px;height:160px;object-fit:cover;"/>
+                  <div class="position-absolute top-0 start-0 bg-success text-white px-2 py-1 rounded-end"
+                       style="font-size: 0.75rem;">
+                    جديد
+                  </div>
                 </div>
-              </div>
-              <div class="flex-grow-1">
-                <h4 class="mb-2 text-light">@Model.Title</h4>
-                <p class="mb-2 text-white-50">
-                  <i class="bi bi-person me-1"></i>@Model.Author.Name
-                </p>
-                <p class="mb-3 text-light small">@Model.Description</p>
-                <div class="d-flex justify-content-between align-items-center">
-                  <span class="badge bg-primary px-3 py-2">@Model.Price ج.م</span>
-                  <div class="text-warning">
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-half"></i>
+                <div class="flex-grow-1">
+                  <h4 class="mb-2 text-light">@Model.Title</h4>
+                  <p class="mb-2 text-white-50">
+                    <i class="bi bi-person me-1"></i>@Model.Author.Name
+                  </p>
+                  <p class="mb-3 text-light small">@Model.Description</p>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="badge bg-primary px-3 py-2">@Model.Price ج.م</span>
+                    <div class="text-warning">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-half"></i>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
+        }
       </div>
     </div>
   </div>
