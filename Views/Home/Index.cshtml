@@ -103,7 +103,8 @@
           </div>
         </div>
       </div>
-      <div class="col-lg-6 d-none d-lg-block">
+      @* The featured Book needs a wide screen; the empty store message shows on every screen *@
+      <div class="col-lg-6 @(Model is null ? "" : "d-none d-lg-block")">
         @if (Model is null)
         {
           <div class="glass-card p-4 text-center text-light">

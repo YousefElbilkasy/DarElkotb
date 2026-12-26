@@ -6,6 +6,8 @@ namespace DarElkotb.Tests;
 [Collection(StoreCollection.Name)]
 public class HomePageTests(StoreApp app)
 {
+  private const string NoBooksMessage = "لا توجد كتب معروضة للبيع حاليًا";
+
   [Fact]
   public async Task A_Visitor_sees_a_Book_on_sale_on_the_home_page()
   {
@@ -28,6 +30,8 @@ public class HomePageTests(StoreApp app)
     var page = await app.CreateVisitor().OpenAsync("/");
 
     Assert.Equal(HttpStatusCode.OK, page.Status);
-    Assert.Contains("لا توجد كتب معروضة للبيع حاليًا", page.Text);
+    Assert.Contains(NoBooksMessage, page.Text);
+    // Bootstrap's d-none hides an element on narrow screens, so no such element may hold the message
+    Assert.DoesNotContain(page.Document.QuerySelectorAll(".d-none"), hidden => hidden.TextContent.Contains(NoBooksMessage));
   }
 }
