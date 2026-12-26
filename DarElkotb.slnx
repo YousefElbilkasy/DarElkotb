@@ -5,4 +5,5 @@
     <Platform Name="x86" />
   </Configurations>
   <Project Path="DarElkotb.csproj" />
+  <Project Path="tests/DarElkotb.Tests/DarElkotb.Tests.csproj" />
 </Solution>

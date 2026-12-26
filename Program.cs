@@ -71,3 +71,6 @@ app.MapControllerRoute(
 
 
 app.Run();
+
+// The tests start the application through this class
+public partial class Program;
