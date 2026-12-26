@@ -5,8 +5,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>@ViewData["Title"] | دار الكتب</title>
-  <meta name="description" content="مكتبة رقمية شاملة تضم أفضل الكتب والمؤلفات العربية والعالمية" />
-  <meta name="keywords" content="كتب, مكتبة, قراءة, أدب, ثقافة, تعليم" />
+  <meta name="description" content="متجر لبيع الكتب المطبوعة في كل المجالات، والدفع نقدًا عند الاستلام" />
+  <meta name="keywords" content="كتب, كتب مطبوعة, متجر كتب, الدفع عند الاستلام" />
   <meta name="author" content="دار الكتب" />
   
   <!-- Favicon -->
@@ -176,7 +176,7 @@
           <li class="nav-item">
             <a class="nav-link" asp-area="" asp-controller="Books" asp-action="Index">
               <i class="bi bi-collection me-1"></i>
-              المكتبة
+              الكتب
             </a>
           </li>
           @if (User.Identity?.IsAuthenticated == true && User.IsInRole("Admin"))
@@ -247,7 +247,7 @@
             <img src="~/assets/images/logo-mark.svg" alt="" width="42" height="42" class="me-2">
             <h5 class="mb-0">دار الكتب</h5>
           </div>
-          <p class="mb-2">مكتبتك الرقمية المتكاملة لأفضل الكتب والمؤلفات</p>
+          <p class="mb-2">متجر لبيع الكتب المطبوعة، والدفع نقدًا عند الاستلام</p>
           <div class="social-links">
             <a href="#" class="me-3"><i class="bi bi-facebook"></i></a>
             <a href="#" class="me-3"><i class="bi bi-twitter"></i></a>
@@ -262,7 +262,7 @@
               <i class="bi bi-house me-1"></i>الرئيسية
             </a></li>
             <li class="mb-2"><a asp-controller="Books" asp-action="Index" class="text-decoration-none">
-              <i class="bi bi-collection me-1"></i>المكتبة
+              <i class="bi bi-collection me-1"></i>الكتب
             </a></li>
             <li class="mb-2"><a href="#" class="text-decoration-none">
               <i class="bi bi-info-circle me-1"></i>عن دار الكتب
