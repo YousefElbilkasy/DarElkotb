@@ -101,7 +101,7 @@ dotnet build
 dotnet run
 ```
 
-Or open `DarElkotb.sln` in Visual Studio and press F5.
+Or open `DarElkotb.slnx` in Visual Studio (2022 17.14 or later) and press F5.
 
 Important runtime notes:
 
