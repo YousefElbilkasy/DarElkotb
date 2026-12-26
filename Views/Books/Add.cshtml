@@ -1,113 +1,362 @@
 @using DarElkotb.Settings
 @model AddBookViewModel
 @{
-  ViewData["Title"] = "إنشاء كتاب";
+  ViewData["Title"] = "إضافة كتاب جديد";
 }
 
 <style>
+  .add-book-container {
+    background: linear-gradient(135deg, rgba(248, 249, 250, 0.9), rgba(233, 236, 239, 0.7));
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  }
+  
   .cover-preview {
     width: 100%;
-    height: 100%;
+    height: 500px;
     object-fit: cover;
-    border-radius: 8px;
+    border-radius: 15px;
+    border: 3px dashed #78C2AD;
+    background: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+  }
+  
+  .cover-preview:not(.d-none) {
+    border-style: solid;
+    border-color: #28a745;
+  }
+  
+  .upload-placeholder {
+    text-align: center;
+    color: #6c757d;
+    padding: 2rem;
+  }
+  
+  .form-floating-custom {
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+  
+  .form-floating-custom .form-control,
+  .form-floating-custom .form-select {
+    border-radius: 15px;
+    border: 2px solid #e9ecef;
+    padding: 1rem 1.25rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+  }
+  
+  .form-floating-custom .form-control:focus,
+  .form-floating-custom .form-select:focus {
+    border-color: #78C2AD;
+    box-shadow: 0 0 0 0.2rem rgba(120, 194, 173, 0.25);
+  }
+  
+  .form-floating-custom label {
+    color: #78C2AD;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
     display: block;
+  }
+  
+  .btn-add-book {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    border: none;
+    border-radius: 25px;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: white;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+  }
+  
+  .btn-add-book:hover {
+    background: linear-gradient(135deg, #218838, #1e7e34);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(40, 167, 69, 0.4);
+    color: white;
+  }
+  
+  .page-header {
+    background: linear-gradient(135deg, #78C2AD, #5DADE2);
+    color: white;
+    padding: 2rem;
+    border-radius: 20px;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .page-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="plus-pattern" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M10 2v16M2 10h16" stroke="white" stroke-width="1" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23plus-pattern)"/></svg>');
+    opacity: 0.3;
+  }
+  
+  .input-group-text {
+    background: linear-gradient(135deg, #78C2AD, #5DADE2);
+    color: white;
+    border: none;
+    border-radius: 15px;
+  }
+  
+  .file-input-wrapper {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    width: 100%;
+  }
+  
+  .file-input-wrapper input:focus-visible + .file-input-label {
+    border-color: white;
+  }
+  
+  .file-input-label {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 15px;
+    cursor: pointer;
+    display: block;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px dashed transparent;
+  }
+  
+  .file-input-label:hover {
+    background: linear-gradient(135deg, #0056b3, #004085);
+    border-color: #007bff;
+    transform: translateY(-1px);
+  }
+  
+  .breadcrumb-modern {
+    background: linear-gradient(135deg, rgba(120, 194, 173, 0.1), rgba(93, 173, 226, 0.1));
+    border-radius: 25px;
+    padding: 12px 20px;
+    margin-bottom: 2rem;
   }
 </style>
 
-<h5 class="text-primary">
-  <i class="bi bi-plus-circle"></i>
-  إضافة كتاب
-</h5>
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb breadcrumb-modern mb-0">
+    <li class="breadcrumb-item">
+      <a href="@Url.Action("Index", "Home")" class="text-decoration-none">
+        <i class="bi bi-house-door me-1"></i>الرئيسية
+      </a>
+    </li>
+    <li class="breadcrumb-item">
+      <a href="@Url.Action("Index", "Books")" class="text-decoration-none">المكتبة</a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page">إضافة كتاب جديد</li>
+  </ol>
+</nav>
 
-<form asp-controller="Books" asp-action="Add" method="post" enctype="multipart/form-data">
-  <div class="row align-items-stretch">
-    <div class="col-md-6">
-      <div>
-        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-        <label asp-for="Title" class="form-label mt-4"></label>
-        <input type="text" class="form-control" asp-for="Title" placeholder="أدحل عنوان الكتاب">
-        <span asp-validation-for="Title" class="text-danger"></span>
-      </div>
-
-      <div>
-        <label asp-for="Description" class="form-label mt-4"></label>
-        <textarea class="form-control" placeholder="ادخل وصف الكتاب" asp-for="Description" rows="3"></textarea>
-        <span asp-validation-for="Description" class="text-danger"></span>
-      </div>
-
-      <div>
-        <label asp-for="Price" class="form-label mt-4"></label>
-        <div class="input-group">
-          <span class="input-group-text">00.</span>
-          <input type="text" class="form-control" asp-for="Price">
-          <span class="input-group-text">جنيه مصري</span>
-        </div>
-        <span asp-validation-for="Price" class="text-danger"></span>
-      </div>
-
-      <div>
-        <label asp-for="PublishDate" class="form-label mt-4"></label>
-        <input type="date" asp-for="PublishDate" class="form-control">
-        <span asp-validation-for="PublishDate" class="text-danger"></span>
-      </div>
-
-      <div>
-        <label asp-for="CoverImage" class="form-label mt-4"></label>
-        <input class="form-control" type="file" asp-for="CoverImage" id="Cover"
-          accept="@ImageFolderSettings.AllowedExtensions">
-        <small class="form-text text-muted">الملفات المسموح بها @ImageFolderSettings.AllowedExtensions بحد أقصى مساحة
-          @ImageFolderSettings.MaxFileSizeInMB م.ب</small>
-        <div asp-validation-for="CoverImage" class="text-danger"></div>
-      </div>
-
-      <div>
-        <label asp-for="AuthorId" class="form-label mt-4"></label>
-        <select class="form-select" asp-for="AuthorId" asp-items="@Model.Authors">
-          <option value="">اختر الكاتب</option>
-        </select>
-        <span asp-validation-for="AuthorId" class="text-danger"></span>
-      </div>
-
-      <div>
-        <label asp-for="PublisherId" class="form-label mt-4"></label>
-        <select class="form-select" asp-for="PublisherId" asp-items="@Model.Publishers">
-          <option value="">اختر الناشر</option>
-        </select>
-        <span asp-validation-for="PublisherId" class="text-danger"></span>
-      </div>
-
-      <div>
-        <label asp-for="CategoryId" class="form-label mt-4"></label>
-        <select class="form-select" asp-for="CategoryId" asp-items="@Model.Categories">
-          <option value="">اختر التصنيف</option>
-        </select>
-        <span asp-validation-for="CategoryId" class="text-danger"></span>
-      </div>
-
-      <div class="mt-4 mb-lg-5">
-        <button type="submit" class="btn btn-primary">إضافة</button>
-      </div>
-    </div>
-
-    <div class="col-md-6 d-flex">
-      <img class="cover-preview d-none overflow-hidden" src="" alt="Cover">
-    </div>
+<!-- Page Header -->
+<div class="page-header position-relative">
+  <div class="position-relative" style="z-index: 2;">
+    <h1 class="display-6 fw-bold mb-2">
+      <i class="bi bi-plus-circle me-3"></i>إضافة كتاب جديد
+    </h1>
+    <p class="lead mb-0">أضف كتاباً جديداً إلى مكتبتنا الرقمية</p>
   </div>
-</form>
+</div>
+
+<div class="add-book-container">
+  <form asp-controller="Books" asp-action="Add" method="post" enctype="multipart/form-data">
+    <div class="row align-items-start">
+      <!-- Form Fields Column -->
+      <div class="col-lg-6">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3"></div>
+        
+        <!-- Title -->
+        <div class="form-floating-custom">
+          <label asp-for="Title">
+            <i class="bi bi-book me-2"></i>عنوان الكتاب
+          </label>
+          <input type="text" class="form-control" asp-for="Title" placeholder="أدخل عنوان الكتاب">
+          <span asp-validation-for="Title" class="text-danger small"></span>
+        </div>
+
+        <!-- Description -->
+        <div class="form-floating-custom">
+          <label asp-for="Description">
+            <i class="bi bi-journal-text me-2"></i>وصف الكتاب
+          </label>
+          <textarea class="form-control" placeholder="أدخل وصفاً مفصلاً للكتاب" asp-for="Description" rows="4"></textarea>
+          <span asp-validation-for="Description" class="text-danger small"></span>
+        </div>
+
+        <!-- Price -->
+        <div class="form-floating-custom">
+          <label asp-for="Price">
+            <i class="bi bi-currency-exchange me-2"></i>السعر
+          </label>
+          <div class="input-group">
+            <span class="input-group-text">
+              <i class="bi bi-tag"></i>
+            </span>
+            <input type="number" step="0.01" class="form-control" asp-for="Price" placeholder="0.00">
+            <span class="input-group-text">ج.م</span>
+          </div>
+          <span asp-validation-for="Price" class="text-danger small"></span>
+        </div>
+
+        <!-- Publish Date -->
+        <div class="form-floating-custom">
+          <label asp-for="PublishDate">
+            <i class="bi bi-calendar-event me-2"></i>تاريخ النشر
+          </label>
+          <input type="date" asp-for="PublishDate" class="form-control">
+          <span asp-validation-for="PublishDate" class="text-danger small"></span>
+        </div>
+
+        <!-- Author -->
+        <div class="form-floating-custom">
+          <label asp-for="AuthorId">
+            <i class="bi bi-person me-2"></i>المؤلف
+          </label>
+          <select class="form-select" asp-for="AuthorId" asp-items="@Model.Authors">
+            <option value="">اختر المؤلف</option>
+          </select>
+          <span asp-validation-for="AuthorId" class="text-danger small"></span>
+        </div>
+
+        <!-- Publisher -->
+        <div class="form-floating-custom">
+          <label asp-for="PublisherId">
+            <i class="bi bi-building me-2"></i>الناشر
+          </label>
+          <select class="form-select" asp-for="PublisherId" asp-items="@Model.Publishers">
+            <option value="">اختر الناشر</option>
+          </select>
+          <span asp-validation-for="PublisherId" class="text-danger small"></span>
+        </div>
+
+        <!-- Category -->
+        <div class="form-floating-custom">
+          <label asp-for="CategoryId">
+            <i class="bi bi-bookmark me-2"></i>التصنيف
+          </label>
+          <select class="form-select" asp-for="CategoryId" asp-items="@Model.Categories">
+            <option value="">اختر التصنيف</option>
+          </select>
+          <span asp-validation-for="CategoryId" class="text-danger small"></span>
+        </div>
+
+        <!-- Cover Image Upload -->
+        <div class="form-floating-custom">
+          <label asp-for="CoverImage">
+            <i class="bi bi-image me-2"></i>صورة الغلاف
+          </label>
+          <div class="file-input-wrapper">
+            <input class="visually-hidden" type="file" asp-for="CoverImage" id="Cover"
+              accept="@ImageFolderSettings.AllowedExtensions">
+            <label for="Cover" class="file-input-label">
+              <i class="bi bi-cloud-upload me-2"></i>اختر صورة الغلاف
+            </label>
+          </div>
+          <small class="form-text text-muted mt-2">
+            <i class="bi bi-info-circle me-1"></i>
+            الملفات المسموح بها: @ImageFolderSettings.AllowedExtensions
+            <br>الحد الأقصى: @ImageFolderSettings.MaxFileSizeInMB م.ب
+          </small>
+          <div asp-validation-for="CoverImage" class="text-danger small"></div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="mt-4 text-center">
+          <button type="submit" class="btn btn-add-book">
+            <i class="bi bi-plus-circle me-2"></i>إضافة الكتاب
+          </button>
+          <a asp-action="Index" class="btn btn-outline-secondary ms-3" style="border-radius: 25px; padding: 15px 30px;">
+            <i class="bi bi-arrow-right me-2"></i>إلغاء
+          </a>
+        </div>
+      </div>
+
+      <!-- Preview Column -->
+      <div class="col-lg-6">
+        <div class="sticky-top" style="top: 2rem;">
+          <h5 class="text-center mb-3 text-muted">
+            <i class="bi bi-eye me-2"></i>معاينة الغلاف
+          </h5>
+          <div class="cover-preview d-none" id="imagePreview">
+            <img src="" alt="Cover Preview" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+          </div>
+          <div class="cover-preview" id="uploadPlaceholder">
+            <div class="upload-placeholder">
+              <i class="bi bi-image display-1 text-muted mb-3"></i>
+              <h5 class="text-muted">معاينة صورة الغلاف</h5>
+              <p class="text-muted small">سيتم عرض الصورة هنا بعد اختيارها</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
 
 @section Scripts {
   <partial name="_ValidationScriptsPartial" />
 
   <script>
+    // Enhanced file validation
     $.validator.addMethod('fileSize',
       function (value, element, param) {
         return this.optional(element) || element.files[0].size <= param
       })
 
     $(document).ready(function () {
+      // Enhanced image preview
       $('#Cover').on('change', function () {
-        $('.cover-preview').attr('src', window.URL.createObjectURL(this.files[0])).removeClass('d-none')
-      })
+        const file = this.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            $('#imagePreview img').attr('src', e.target.result);
+            $('#imagePreview').removeClass('d-none');
+            $('#uploadPlaceholder').addClass('d-none');
+            
+            // Update file label
+            $('.file-input-label').text('تم اختيار الصورة: ' + file.name).prepend('<i class="bi bi-check-circle me-2"></i>');
+            $('.file-input-label').css('background', 'linear-gradient(135deg, #28a745, #20c997)');
+          };
+          reader.readAsDataURL(file);
+        } else {
+          $('#imagePreview').addClass('d-none');
+          $('#uploadPlaceholder').removeClass('d-none');
+          $('.file-input-label').html('<i class="bi bi-cloud-upload me-2"></i>اختر صورة الغلاف');
+          $('.file-input-label').css('background', 'linear-gradient(135deg, #007bff, #0056b3)');
+        }
+      });
+
+      // Form animation on load
+      $('.form-floating-custom').each(function(index) {
+        $(this).css('opacity', '0').css('transform', 'translateY(20px)');
+        $(this).delay(index * 100).animate({opacity: 1}, 600, function() {
+          $(this).css('transform', 'translateY(0)');
+        });
+      });
+      
+      // Real-time validation feedback
+      $('input, select, textarea').on('blur', function() {
+        if ($(this).valid()) {
+          $(this).addClass('is-valid').removeClass('is-invalid');
+        } else {
+          $(this).addClass('is-invalid').removeClass('is-valid');
+        }
+      });
     })
   </script>
 }

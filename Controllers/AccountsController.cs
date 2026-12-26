@@ -3,15 +3,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace DarElkotb.Controllers
 {
-  public class AccountsController : Controller
+  public class AccountsController(IAccountService accountService) : Controller
   {
-    private readonly IAccountService _accountService;
-
-    public AccountsController(IAccountService accountService)
-    {
-      _accountService = accountService;
-    }
-
     // GET: Accounts/Login
     [HttpGet]
     public IActionResult Login() => View(new LoginDto());
@@ -24,8 +17,8 @@ namespace DarElkotb.Controllers
       if (!ModelState.IsValid)
         return View(model);
 
-      var result = await _accountService.Login(model);
-      if (result.Succeeded)
+      var result = await accountService.Login(model);
+      if (result is { Succeeded: true })
         return RedirectToAction(nameof(Index), "Home");
 
       ModelState.AddModelError("", "البريد الالكتروني او كلمة السر خطأ");
@@ -44,23 +37,26 @@ namespace DarElkotb.Controllers
       if (!ModelState.IsValid)
         return View(model);
 
-      var result = await _accountService.Register(model);
+      var result = await accountService.Register(model);
 
-      if (result.Succeeded)
+      if (result is { Succeeded: true })
         return RedirectToAction(nameof(Index), "Home");
 
-      foreach (var error in result.Errors)
-        ModelState.AddModelError("", error.Description);
+      if (result != null)
+        foreach (var error in result.Errors)
+          ModelState.AddModelError("", error.Description);
 
       return View(model);
     }
 
     public IActionResult ForgotPassword() => View();
 
+    public IActionResult AccessDenied() => View();
+
     // GET: Accounts/SignOut
-    public async Task<IActionResult> SignOut()
+    public new async Task<IActionResult> SignOut()
     {
-      await _accountService.SignOut();
+      await accountService.SignOut();
       return RedirectToAction(nameof(Index), "Home");
     }
 

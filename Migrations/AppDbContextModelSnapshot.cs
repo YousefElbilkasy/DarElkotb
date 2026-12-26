@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace DarElkotb.Migrations
 {
-    [DbContext(typeof(AppDbContext))]
+    [DbContext(typeof(ApplicationDbContext))]
     partial class AppDbContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)
@@ -51,50 +51,6 @@ namespace DarElkotb.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Authors");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Bio = "عالم سعودي وفقيه وأستاذ جامعي.",
-                            Name = "محمد بن صالح العثيمين",
-                            ProfileImage = "othaymeen.jpg"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Bio = "عالم مسلم مجتهد وفقيه ومفسر.",
-                            Name = "ابن تيمية",
-                            ProfileImage = ""
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Bio = "عالم مسلم وفقيه ومفسر.",
-                            Name = "ابن القيم الجوزية",
-                            ProfileImage = ""
-                        },
-                        new
-                        {
-                            Id = 4,
-                            Bio = "محدث وفقيه سوري.",
-                            Name = "محمد ناصر الدين الألباني",
-                            ProfileImage = "albani.jpg"
-                        },
-                        new
-                        {
-                            Id = 5,
-                            Bio = "عالم سعودي وعضو هيئة كبار العلماء.",
-                            Name = "صالح الفوزان",
-                            ProfileImage = "fawzan.jpg"
-                        },
-                        new
-                        {
-                            Id = 6,
-                            Bio = "عالم مصري ودكتور أطفال.",
-                            Name = "ياسر البرهامي",
-                            ProfileImage = "borhamy.jpg"
-                        });
                 });
 
             modelBuilder.Entity("DarElkotb.Models.Book", b =>
@@ -145,68 +101,6 @@ namespace DarElkotb.Migrations
                     b.HasIndex("PublisherId");
 
                     b.ToTable("Books");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            AuthorId = 1,
-                            CategoryId = 2,
-                            CoverImage = "thlathat_osool.jpg",
-                            Description = "شرح مبسط لكتاب ثلاثة الأصول.",
-                            Price = 35.00m,
-                            PublishDate = new DateTime(1995, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            PublisherId = 1,
-                            Title = "شرح ثلاثة الأصول"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            AuthorId = 2,
-                            CategoryId = 2,
-                            CoverImage = "wasitiyyah.jpg",
-                            Description = "كتاب في العقيدة الإسلامية.",
-                            Price = 40.00m,
-                            PublishDate = new DateTime(1318, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            PublisherId = 2,
-                            Title = "العقيدة الواسطية"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            AuthorId = 3,
-                            CategoryId = 1,
-                            CoverImage = "zad_almaad.jpg",
-                            Description = "كتاب في السيرة والفقه.",
-                            Price = 55.00m,
-                            PublishDate = new DateTime(1350, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            PublisherId = 1,
-                            Title = "زاد المعاد في هدي خير العباد"
-                        },
-                        new
-                        {
-                            Id = 4,
-                            AuthorId = 4,
-                            CategoryId = 3,
-                            CoverImage = "salat_alnabi.jpg",
-                            Description = "شرح صفة صلاة النبي ﷺ.",
-                            Price = 25.00m,
-                            PublishDate = new DateTime(1969, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            PublisherId = 2,
-                            Title = "صفة صلاة النبي"
-                        },
-                        new
-                        {
-                            Id = 5,
-                            AuthorId = 5,
-                            CategoryId = 2,
-                            CoverImage = "ershad_etiqad.jpg",
-                            Description = "كتاب في العقيدة الصحيحة.",
-                            Price = 30.00m,
-                            PublishDate = new DateTime(2002, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            PublisherId = 1,
-                            Title = "الإرشاد إلى صحيح الاعتقاد"
-                        });
                 });
 
             modelBuilder.Entity("DarElkotb.Models.Category", b =>
@@ -225,28 +119,6 @@ namespace DarElkotb.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Categories");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Name = "فقه"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Name = "عقيدة"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Name = "حديث"
-                        },
-                        new
-                        {
-                            Id = 4,
-                            Name = "تزكية"
-                        });
                 });
 
             modelBuilder.Entity("DarElkotb.Models.Publisher", b =>
@@ -285,26 +157,6 @@ namespace DarElkotb.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Publishers");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Address = "الرياض، السعودية",
-                            ContactEmail = "info@ibnaljawzi.com",
-                            Description = "دار نشر إسلامية سعودية.",
-                            IconImage = "ibnaljawzi.png",
-                            Name = "دار ابن الجوزي"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Address = "القاهرة، مصر",
-                            ContactEmail = "info@daralsalam.com",
-                            Description = "دار نشر إسلامية مصرية.",
-                            IconImage = "daralsalam.png",
-                            Name = "دار السلام"
-                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole<int>", b =>

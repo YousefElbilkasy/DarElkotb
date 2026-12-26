@@ -1,19 +1,17 @@
+using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DarElkotb.Controllers;
 
-public class HomeController : Controller
+public class HomeController(IBookService bookService) : Controller
 {
-  private readonly IBookService _bookService;
-
-  public HomeController(IBookService bookService)
-  {
-    _bookService = bookService;
-  }
-
   public async Task<IActionResult> Index()
   {
-    var book = await _bookService.GetAnyBook();
+    var book = await bookService.GetAnyBook();
     return View(book);
   }
+
+  [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+  public IActionResult Error() =>
+    View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
 }

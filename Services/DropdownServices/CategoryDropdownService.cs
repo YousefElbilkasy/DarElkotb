@@ -2,15 +2,8 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace DarElkotb.Services.DropDownServices;
 
-public class CategoryDropdownService : IDropDownService<Category>
+public class CategoryDropdownService(UnitOfRepositories repositories) : IDropDownService<Category>
 {
-  private readonly UnitOfRepositories repositories;
-
-  public CategoryDropdownService(UnitOfRepositories repositories)
-  {
-    this.repositories = repositories;
-  }
-
   public async Task<IEnumerable<SelectListItem>> GetSelectList()
   {
     var categories = await repositories.Categories.GetAllAsync();
@@ -19,7 +12,7 @@ public class CategoryDropdownService : IDropDownService<Category>
         Text = c.Name,
         Value = c.Id.ToString()
       })
-      .OrderBy(c => c.Text)
+      .OrderBy(c => c.Text, StringComparer.OrdinalIgnoreCase)
       .ToList();
   }
 }

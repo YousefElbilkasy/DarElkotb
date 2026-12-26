@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" role="img" aria-label="لا توجد صورة غلاف">
+  <rect width="300" height="450" fill="#e9f5f1"/>
+  <rect x="24" y="24" width="252" height="402" rx="8" fill="none" stroke="#78c2ad" stroke-width="4"/>
+  <path d="M150 185c-16-12-38-16-62-14v92c24-2 46 2 62 14 16-12 38-16 62-14v-92c-24-2-46 2-62 14zm0 0v92" fill="none" stroke="#78c2ad" stroke-width="6" stroke-linejoin="round"/>
+</svg>

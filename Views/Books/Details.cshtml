@@ -3,100 +3,358 @@
   ViewData["Title"] = "تفاصيل الكتاب";
 }
 
-<div class="my-4">
+<style>
+  .book-details-container {
+    background: linear-gradient(135deg, rgba(248, 249, 250, 0.8), rgba(233, 236, 239, 0.6));
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  .book-cover-card {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+    background: white;
+  }
+
+  .book-cover-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .book-cover-image {
+    transition: transform 0.3s ease;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .book-cover-card:hover .book-cover-image {
+    transform: scale(1.02);
+  }
+
+  .author-avatar {
+    width: 90px;
+    height: 90px;
+    border: 4px solid #fff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+  }
+
+  .author-avatar:hover {
+    transform: scale(1.05);
+  }
+
+  .book-title {
+    background: linear-gradient(45deg, #78C2AD, #5DADE2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+  }
+
+  .price-badge {
+    background: linear-gradient(45deg, #28a745, #20c997);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+  }
+
+  .category-badge {
+    background: linear-gradient(45deg, #6f42c1, #e83e8c);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .action-btn {
+    border-radius: 25px;
+    padding: 10px 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+  }
+
+  .btn-edit {
+    background: linear-gradient(45deg, #ffc107, #fd7e14);
+    color: white;
+  }
+
+  .btn-edit:hover {
+    background: linear-gradient(45deg, #e0a800, #dc6502);
+    transform: translateY(-2px);
+    color: white;
+  }
+
+  .btn-delete {
+    background: linear-gradient(45deg, #dc3545, #c82333);
+    color: white;
+  }
+
+  .btn-delete:hover {
+    background: linear-gradient(45deg, #c82333, #a71e2a);
+    transform: translateY(-2px);
+    color: white;
+  }
+
+  .btn-back {
+    background: linear-gradient(45deg, #6c757d, #495057);
+    color: white;
+    border: 2px solid transparent;
+  }
+
+  .btn-back:hover {
+    background: white;
+    color: #6c757d;
+    border-color: #6c757d;
+    transform: translateY(-2px);
+  }
+
+  .info-card {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    border: none;
+    transition: transform 0.3s ease;
+  }
+
+  .info-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .info-label {
+    color: #78C2AD;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .info-value {
+    color: #2c3e50;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  .description-section {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    border-left: 4px solid #78C2AD;
+  }
+
+  .rating-stars {
+    color: #ffc107;
+    font-size: 1.2rem;
+  }
+
+  .breadcrumb-modern {
+    background: linear-gradient(135deg, rgba(120, 194, 173, 0.1), rgba(93, 173, 226, 0.1));
+    border-radius: 25px;
+    padding: 12px 20px;
+    margin-bottom: 2rem;
+  }
+
+  .modal-content {
+    border-radius: 20px;
+    border: none;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  }
+
+  .modal-header {
+    border-bottom: 2px solid #f8f9fa;
+    border-radius: 20px 20px 0 0;
+  }
+</style>
+
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb breadcrumb-modern mb-0">
+    <li class="breadcrumb-item">
+      <a href="@Url.Action("Index", "Home")" class="text-decoration-none">
+        <i class="bi bi-house-door me-1"></i>الرئيسية
+      </a>
+    </li>
+    <li class="breadcrumb-item">
+      <a href="@Url.Action("Index", "Books")" class="text-decoration-none">المكتبة</a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page">@Model.Title</li>
+  </ol>
+</nav>
+
+<div class="book-details-container">
   <div class="d-flex align-items-start gap-4 flex-column flex-lg-row">
-    <div class="card shadow-sm flex-shrink-0" style="width:320px;">
-      <img src="~/assets/images/books/@Model.CoverImage" class="card-img-top" alt="@Model.Title"
-        style="height:420px;object-fit:cover;">
-      <div class="card-body">
-        <h5 class="card-title">@Model.Title</h5>
-        <p class="text-muted mb-1 small">@Model.Category?.Name</p>
-        <p class="mb-0">سعر: <strong>@Model.Price</strong> ج.م</p>
+    <!-- Book Cover Section -->
+    <div class="book-cover-card flex-shrink-0" style="width:350px;max-width:100%;">
+      <img src="~/assets/images/books/@Model.CoverImage"
+           class="book-cover-image w-100"
+           alt="@Model.Title"
+           style="aspect-ratio:2/3;object-fit:cover;"
+           onerror="this.onerror=null;this.src='@Url.Content("~/assets/images/books/default.svg")'">
+
+      <div class="card-body text-center p-4">
+        <h5 class="card-title fw-bold mb-3">@Model.Title</h5>
+
+        <div class="mb-3">
+          <span class="category-badge">@Model.Category?.Name</span>
+        </div>
+
+        <div class="rating-stars mb-3">
+          <i class="bi bi-star-fill"></i>
+          <i class="bi bi-star-fill"></i>
+          <i class="bi bi-star-fill"></i>
+          <i class="bi bi-star-fill"></i>
+          <i class="bi bi-star-half"></i>
+          <span class="text-muted ms-2">(4.5)</span>
+        </div>
+
+        <div class="price-badge d-inline-block">
+          <i class="bi bi-tag-fill me-2"></i>@Model.Price ج.م
+        </div>
       </div>
     </div>
 
+    <!-- Main Content Section -->
     <div class="flex-fill">
-      <div class="d-flex justify-content-between align-items-start">
-        <div class="d-flex align-items-center gap-3">
-          <img src="~/assets/images/authors/@Model.Author.ProfileImage" class="rounded-circle border"
-            alt="@Model.Author?.Name" style="width:80px;height:80px;object-fit:cover;">
+      <div class="d-flex justify-content-between align-items-start mb-4">
+        <div class="d-flex align-items-center gap-4">
+          <img src="~/assets/images/authors/@(Model.Author?.ProfileImage ?? "default.jpg")"
+               class="author-avatar rounded-circle"
+               alt="@Model.Author?.Name"
+               onerror="this.onerror=null;this.src='@Url.Content("~/assets/images/authors/default.jpg")'">
           <div>
-            <h3 class="mb-1">@Model.Title</h3>
-            <p class="text-muted mb-2">المؤلف: <strong>@Model.Author?.Name</strong> • الناشر:
+            <h1 class="book-title mb-2">@Model.Title</h1>
+            <p class="text-muted mb-2 fs-5">
+              <i class="bi bi-person-circle me-2 text-primary"></i>
+              <strong>@Model.Author?.Name</strong>
+              <span class="mx-2">•</span>
+              <i class="bi bi-building me-2 text-success"></i>
               <strong>@Model.Publisher?.Name</strong>
             </p>
           </div>
         </div>
+
+        <!-- Action Buttons -->
         <div class="text-end">
-          @if (User.IsInRole(nameof(Role.Admin)))
-          {
-            <!-- Edit button -->
-            <a class="btn btn-warning me-2" asp-action="Edit" asp-route-id="@Model.Id">
-              <i class="bi bi-pencil"></i>
-              تعديل
+          <div class="btn-group-vertical btn-group-sm d-none d-md-block" role="group">
+            @if (User.IsInRole(nameof(Role.Admin)))
+            {
+              <a class="btn btn-edit action-btn mb-2" asp-action="Edit" asp-route-id="@Model.Id">
+                <i class="bi bi-pencil me-2"></i>تعديل الكتاب
+              </a>
+              <button type="button" class="btn btn-delete action-btn mb-2" data-bs-toggle="modal"
+                      data-bs-target="#deleteModal">
+                <i class="bi bi-trash-fill me-2"></i>حذف الكتاب
+              </button>
+            }
+            <a class="btn btn-back action-btn" asp-action="Index">
+              <i class="bi bi-arrow-right me-2"></i>العودة للمكتبة
             </a>
-            <!-- Delete button triggers modal -->
-            <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#deleteModal">
-              <i class="bi bi-trash-fill"></i>
-              حذف
-            </button>
-          }
+          </div>
 
-          <a class="btn btn-outline-primary me-2" asp-action="Index">
-            <i class="bi bi-arrow-left"></i>
-            العودة
-          </a>
+          <!-- Mobile buttons -->
+          <div class="d-md-none">
+            @if (User.IsInRole(nameof(Role.Admin)))
+            {
+              <a class="btn btn-warning btn-sm me-1" asp-action="Edit" asp-route-id="@Model.Id">
+                <i class="bi bi-pencil"></i>
+              </a>
+              <button type="button" class="btn btn-danger btn-sm me-1" data-bs-toggle="modal"
+                      data-bs-target="#deleteModal">
+                <i class="bi bi-trash-fill"></i>
+              </button>
+            }
+            <a class="btn btn-outline-primary btn-sm" asp-action="Index">
+              <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
 
-          <!-- Delete confirmation modal -->
-          <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered">
-              <div class="modal-content">
-                <div class="modal-header">
-                  <h5 class="modal-title text-secondary" id="deleteModalLabel">تأكيد الحذف</h5>
-                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                  هل أنت متأكد أنك تريد حذف الكتاب "<strong>@Model.Title</strong>"؟ هذا الإجراء لا يمكن التراجع عنه.
-                </div>
-                <div class="modal-footer">
-                  <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">إلغاء</button>
-                  <form asp-action="Delete" class="d-inline">
-                    <input type="hidden" name="id" value="@Model.Id" />
-                    <button type="submit" class="btn btn-secondary">حذف نهائي</button>
-                  </form>
-                </div>
-              </div>
+      <!-- Delete confirmation modal -->
+      <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title text-secondary" id="deleteModalLabel">تأكيد الحذف</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              هل أنت متأكد أنك تريد حذف الكتاب "<strong>@Model.Title</strong>"؟ هذا الإجراء لا يمكن التراجع عنه.
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">إلغاء</button>
+              <form asp-action="Delete" class="d-inline">
+                <input type="hidden" name="id" value="@Model.Id"/>
+                <button type="submit" class="btn btn-secondary">حذف نهائي</button>
+              </form>
             </div>
           </div>
         </div>
       </div>
+    </div>
+  </div>
 
-      <hr />
+  <!-- Description Section -->
+  <div class="description-section mb-4">
+    <h4 class="mb-3">
+      <i class="bi bi-journal-text me-2 text-primary"></i>وصف الكتاب
+    </h4>
+    <p class="lead text-muted lh-lg">@Model.Description</p>
+  </div>
 
-      <div class="mb-4">
-        <h5>الوصف</h5>
-        <p class="text-muted">@Model.Description</p>
+  <!-- Book Information Cards -->
+  <div class="row g-4">
+    <div class="col-lg-4 col-md-6">
+      <div class="info-card text-center">
+        <div class="mb-3">
+          <i class="bi bi-calendar-event fs-2 text-primary"></i>
+        </div>
+        <div class="info-label">تاريخ النشر</div>
+        <div class="info-value">@Model.PublishDate.Year م</div>
       </div>
+    </div>
 
-      <div class="row g-3">
-        <div class="col-md-4">
-          <div class="p-3 bg-light rounded">
-            <small class="text-muted">تاريخ النشر</small>
-            <div>@Model.PublishDate.ToString("yyyy-MM-dd")</div>
-          </div>
+    <div class="col-lg-4 col-md-6">
+      <div class="info-card text-center">
+        <div class="mb-3">
+          <i class="bi bi-building fs-2 text-success"></i>
         </div>
-        <div class="col-md-4">
-          <div class="p-3 bg-light rounded">
-            <small class="text-muted">الناشر</small>
-            <div>@Model.Publisher?.Name</div>
-          </div>
+        <div class="info-label">دار النشر</div>
+        <div class="info-value">@Model.Publisher?.Name</div>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6">
+      <div class="info-card text-center">
+        <div class="mb-3">
+          <i class="bi bi-bookmark fs-2 text-warning"></i>
         </div>
-        <div class="col-md-4">
-          <div class="p-3 bg-light rounded">
-            <small class="text-muted">التصنيف</small>
-            <div>@Model.Category?.Name</div>
-          </div>
-        </div>
+        <div class="info-label">التصنيف</div>
+        <div class="info-value">@Model.Category?.Name</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Additional Actions -->
+  <div class="row mt-4">
+    <div class="col-12">
+      <div class="d-flex flex-wrap gap-3 justify-content-center">
+        <button class="btn btn-success action-btn">
+          <i class="bi bi-cart-plus me-2"></i>أضف للسلة
+        </button>
+        <button class="btn btn-outline-primary action-btn">
+          <i class="bi bi-heart me-2"></i>أضف للمفضلة
+        </button>
+        <button class="btn btn-outline-info action-btn">
+          <i class="bi bi-share me-2"></i>مشاركة
+        </button>
       </div>
     </div>
   </div>

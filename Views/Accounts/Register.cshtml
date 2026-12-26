@@ -2,50 +2,394 @@
 @{
   ViewData["Title"] = "إنشاء حساب جديد";
 }
-<div class="container py-5">
-  <div class="row justify-content-center">
-    <div class="col-md-6 col-lg-5">
-      <div class="card shadow-sm">
-        <div class="card-body">
-          <h4 class="card-title text-center mb-4">@ViewData["Title"]</h4>
 
-          <form asp-action="Register" method="post">
-            @Html.AntiForgeryToken()
-            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+<style>
+  .register-hero {
+    background: linear-gradient(135deg, #A569BD 0%, #5DADE2 50%, #78C2AD 100%);
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .register-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="register-pattern" width="40" height="40" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="2" height="2" fill="white" opacity="0.1"/><rect x="20" y="20" width="3" height="3" fill="white" opacity="0.08"/><rect x="35" y="5" width="1" height="1" fill="white" opacity="0.12"/></pattern></defs><rect width="100" height="100" fill="url(%23register-pattern)"/></svg>');
+    opacity: 0.3;
+  }
+  
+  .register-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+  }
+  
+  .register-card:hover {
+    transform: translateY(-5px);
+  }
+  
+  .register-header {
+    background: linear-gradient(135deg, rgba(165, 105, 189, 0.1), rgba(93, 173, 226, 0.1));
+    padding: 2rem;
+    text-align: center;
+    border-bottom: 1px solid rgba(165, 105, 189, 0.2);
+  }
+  
+  .register-title {
+    background: linear-gradient(45deg, #A569BD, #5DADE2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .form-floating-modern {
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+  
+  .form-floating-modern .form-control {
+    border-radius: 15px;
+    border: 2px solid #e9ecef;
+    padding: 1.2rem 1rem 1.2rem 3rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: rgba(248, 249, 250, 0.8);
+  }
+  
+  .form-floating-modern .form-control:focus {
+    border-color: #A569BD;
+    box-shadow: 0 0 0 0.2rem rgba(165, 105, 189, 0.25);
+    background: white;
+  }
+  
+  .form-floating-modern .input-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #A569BD;
+    font-size: 1.2rem;
+    z-index: 2;
+  }
+  
+  .form-floating-modern label {
+    color: #A569BD;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  
+  .btn-register {
+    background: linear-gradient(135deg, #A569BD, #5DADE2);
+    border: none;
+    border-radius: 25px;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: white;
+    width: 100%;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(165, 105, 189, 0.3);
+  }
+  
+  .btn-register:hover {
+    background: linear-gradient(135deg, #9456a6, #4a94c7);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(165, 105, 189, 0.4);
+    color: white;
+  }
+  
+  .auth-links {
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(165, 105, 189, 0.2);
+  }
+  
+  .auth-links a {
+    color: #A569BD;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+  }
+  
+  .auth-links a:hover {
+    color: #5DADE2;
+    text-decoration: underline;
+  }
+  
+  .password-strength {
+    margin-top: 0.5rem;
+  }
+  
+  .strength-bar {
+    height: 4px;
+    border-radius: 2px;
+    background: #e9ecef;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+  
+  .strength-fill {
+    height: 100%;
+    transition: all 0.3s ease;
+    border-radius: 2px;
+  }
+  
+  .strength-weak { background: #dc3545; width: 25%; }
+  .strength-fair { background: #fd7e14; width: 50%; }
+  .strength-good { background: #ffc107; width: 75%; }
+  .strength-strong { background: #28a745; width: 100%; }
+  
+  .floating-shapes {
+    position: absolute;
+    opacity: 0.1;
+    z-index: 1;
+    animation: rotate 15s linear infinite;
+  }
+  
+  .floating-shapes.shape-1 {
+    top: 15%;
+    right: 8%;
+    animation-delay: 0s;
+  }
+  
+  .floating-shapes.shape-2 {
+    bottom: 25%;
+    left: 12%;
+    animation-delay: 5s;
+  }
+  
+  .floating-shapes.shape-3 {
+    top: 65%;
+    right: 25%;
+    animation-delay: 10s;
+  }
+  
+  @@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+</style>
 
+<div class="register-hero d-flex align-items-center position-relative">
+  <!-- Floating Shapes -->
+  <div class="floating-shapes shape-1">
+    <i class="bi bi-pentagon" style="font-size: 4rem; color: white;"></i>
+  </div>
+  <div class="floating-shapes shape-2">
+    <i class="bi bi-hexagon" style="font-size: 5rem; color: white;"></i>
+  </div>
+  <div class="floating-shapes shape-3">
+    <i class="bi bi-octagon" style="font-size: 3rem; color: white;"></i>
+  </div>
+  
+  <div class="container position-relative" style="z-index: 2;">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-5">
+        <div class="register-card">
+          <div class="register-header">
             <div class="mb-3">
-              <label asp-for="Email" class="form-label"></label>
-              <input asp-for="Email" class="form-control text-start" placeholder="ادخل البريد الإلكتروني" />
-              <span asp-validation-for="Email" class="text-danger small"></span>
+              <i class="bi bi-person-plus-fill display-4 text-primary"></i>
             </div>
+            <h1 class="register-title">انضم إلينا</h1>
+            <p class="text-muted mb-0">أنشئ حسابك الآن واستمتع بتجربة قراءة مميزة</p>
+          </div>
+          
+          <div class="p-4">
 
-            <div class="mb-3">
-              <label asp-for="Password" class="form-label"></label>
-              <input asp-for="Password" class="form-control text-start" placeholder="ادخل كلمة المرور" />
-              <span asp-validation-for="Password" class="text-danger small"></span>
-            </div>
+            <form asp-action="Register" method="post">
+              @Html.AntiForgeryToken()
+              
+              @if (!ViewData.ModelState.IsValid && ViewData.ModelState.Count > 0)
+              {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                  <i class="bi bi-exclamation-triangle me-2"></i>
+                  <div asp-validation-summary="ModelOnly"></div>
+                  <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+              }
+              
+              <div class="form-floating-modern">
+                <label asp-for="Email">البريد الإلكتروني</label>
+                <div class="position-relative">
+                  <i class="bi bi-envelope input-icon"></i>
+                  <input asp-for="Email" class="form-control" dir="ltr" placeholder="example@domain.com" />
+                </div>
+                <span asp-validation-for="Email" class="text-danger small d-block mt-1"></span>
+              </div>
 
-            <div class="mb-3">
-              <label asp-for="ConfirmPassword" class="form-label"></label>
-              <input asp-for="ConfirmPassword" class="form-control text-start" placeholder="اعد ادخال كلمة المرور" />
-              <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
-            </div>
+              <div class="form-floating-modern">
+                <label asp-for="Password">كلمة المرور</label>
+                <div class="position-relative">
+                  <i class="bi bi-lock input-icon"></i>
+                  <input asp-for="Password" class="form-control" dir="ltr" placeholder="••••••••" id="password" />
+                  <button type="button" class="btn btn-link position-absolute" style="right: 1rem; top: 50%; transform: translateY(-50%); z-index: 3; color: #A569BD;" onclick="togglePassword('password', this)">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                </div>
+                <div class="password-strength">
+                  <div class="strength-bar">
+                    <div class="strength-fill" id="strengthBar"></div>
+                  </div>
+                  <small class="text-muted mt-1 d-block" id="strengthText">يجب أن تحتوي كلمة المرور على 8 أحرف على الأقل</small>
+                </div>
+                <span asp-validation-for="Password" class="text-danger small d-block mt-1"></span>
+              </div>
 
-            <div class="d-grid">
-              <button type="submit" class="btn btn-primary">إنشاء حساب جديد</button>
-            </div>
+              <div class="form-floating-modern">
+                <label asp-for="ConfirmPassword">تأكيد كلمة المرور</label>
+                <div class="position-relative">
+                  <i class="bi bi-lock-fill input-icon"></i>
+                  <input asp-for="ConfirmPassword" class="form-control" dir="ltr" placeholder="••••••••" id="confirmPassword" />
+                  <button type="button" class="btn btn-link position-absolute" style="right: 1rem; top: 50%; transform: translateY(-50%); z-index: 3; color: #A569BD;" onclick="togglePassword('confirmPassword', this)">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                </div>
+                <span asp-validation-for="ConfirmPassword" class="text-danger small d-block mt-1"></span>
+              </div>
 
-            <div class="mt-3 text-center small">
-              <a asp-action="Login" asp-controller="Accounts">تسجيل الدخول</a>
-              <span class="mx-2">|</span>
-              <a asp-action="ForgotPassword" asp-controller="Accounts">نسيت كلمة المرور؟</a>
-            </div>
-          </form>
+              <button type="submit" class="btn btn-register" id="registerBtn">
+                <i class="bi bi-person-plus me-2"></i>
+                إنشاء حساب جديد
+              </button>
+              
+              <div class="auth-links">
+                <div class="d-flex justify-content-between align-items-center">
+                  <a asp-action="Login" asp-controller="Accounts" class="text-decoration-none">
+                    <i class="bi bi-box-arrow-in-right me-1"></i>
+                    لديك حساب بالفعل؟
+                  </a>
+                  <a asp-action="ForgotPassword" asp-controller="Accounts" class="text-decoration-none">
+                    <i class="bi bi-key me-1"></i>
+                    نسيت كلمة المرور؟
+                  </a>
+                </div>
+              </div>
+            </form>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </div>
+
+<script>
+  function togglePassword(inputId, button) {
+    const input = document.getElementById(inputId);
+    const icon = button.querySelector('i');
+    
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.className = 'bi bi-eye-slash';
+    } else {
+      input.type = 'password';
+      icon.className = 'bi bi-eye';
+    }
+  }
+  
+  // Password strength checker
+  function checkPasswordStrength(password) {
+    let strength = 0;
+    let feedback = '';
+    
+    if (password.length >= 8) strength++;
+    if (/[a-z]/.test(password)) strength++;
+    if (/[A-Z]/.test(password)) strength++;
+    if (/[0-9]/.test(password)) strength++;
+    if (/[^A-Za-z0-9]/.test(password)) strength++;
+    
+    const strengthBar = document.getElementById('strengthBar');
+    const strengthText = document.getElementById('strengthText');
+    
+    switch (strength) {
+      case 0:
+      case 1:
+        strengthBar.className = 'strength-fill strength-weak';
+        feedback = 'كلمة مرور ضعيفة جداً';
+        break;
+      case 2:
+        strengthBar.className = 'strength-fill strength-fair';
+        feedback = 'كلمة مرور ضعيفة';
+        break;
+      case 3:
+        strengthBar.className = 'strength-fill strength-good';
+        feedback = 'كلمة مرور جيدة';
+        break;
+      case 4:
+      case 5:
+        strengthBar.className = 'strength-fill strength-strong';
+        feedback = 'كلمة مرور قوية';
+        break;
+    }
+    
+    strengthText.textContent = feedback;
+    strengthText.className = `text-muted mt-1 d-block ${strength <= 1 ? 'text-danger' : strength <= 2 ? 'text-warning' : 'text-success'}`;
+  }
+  
+  // Form validation and enhancement
+  document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('form');
+    const passwordInput = document.getElementById('password');
+    const confirmPasswordInput = document.getElementById('confirmPassword');
+    const registerBtn = document.getElementById('registerBtn');
+    
+    // Password strength checking
+    passwordInput.addEventListener('input', function() {
+      checkPasswordStrength(this.value);
+      validatePasswordMatch();
+    });
+    
+    confirmPasswordInput.addEventListener('input', validatePasswordMatch);
+    
+    function validatePasswordMatch() {
+      const password = passwordInput.value;
+      const confirmPassword = confirmPasswordInput.value;
+      
+      if (confirmPassword && password !== confirmPassword) {
+        confirmPasswordInput.classList.add('is-invalid');
+        confirmPasswordInput.classList.remove('is-valid');
+      } else if (confirmPassword) {
+        confirmPasswordInput.classList.add('is-valid');
+        confirmPasswordInput.classList.remove('is-invalid');
+      }
+    }
+    
+    // Enhanced form submission
+    form.addEventListener('submit', function(e) {
+      if (!$(form).valid()) return;
+
+      registerBtn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>جاري إنشاء الحساب...';
+      registerBtn.disabled = true;
+    });
+    
+    // Real-time validation
+    const inputs = form.querySelectorAll('input[type="email"], input[type="password"]');
+    inputs.forEach(input => {
+      input.addEventListener('blur', function() {
+        if (this.value.trim() !== '' && !this.classList.contains('is-invalid')) {
+          this.classList.add('is-valid');
+        }
+      });
+      
+      input.addEventListener('input', function() {
+        if (this.classList.contains('is-invalid')) {
+          this.classList.remove('is-invalid');
+        }
+      });
+    });
+  });
+</script>
 
 @section Scripts {
   <partial name="_ValidationScriptsPartial" />

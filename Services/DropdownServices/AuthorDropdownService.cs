@@ -6,15 +6,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DarElkotb.Services.DropDownServices;
 
-public class AuthorDropdownService : IDropDownService<Author>
+public class AuthorDropdownService(UnitOfRepositories repositories) : IDropDownService<Author>
 {
-  private readonly UnitOfRepositories repositories;
-
-  public AuthorDropdownService(UnitOfRepositories repositories)
-  {
-    this.repositories = repositories;
-  }
-
   public async Task<IEnumerable<SelectListItem>> GetSelectList()
   {
     var authors = await repositories.Authors.GetAllAsync();
@@ -23,7 +16,7 @@ public class AuthorDropdownService : IDropDownService<Author>
         Text = c.Name,
         Value = c.Id.ToString()
       })
-      .OrderBy(c => c.Text)
+      .OrderBy(c => c.Text, StringComparer.OrdinalIgnoreCase)
       .ToList();
   }
 }
