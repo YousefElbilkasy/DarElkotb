@@ -12,9 +12,9 @@ public class BooksController(
 {
   // GET: BooksController
   [HttpGet]
-  public async Task<ActionResult> Index()
+  public async Task<ActionResult> Index(string? search, int? categoryId)
   {
-    var books = await bookService.GetAll();
+    var books = await bookService.Search(search, categoryId);
 
     var bookCards = books
       .Select(b => new BookCardForIndexViewModel
@@ -32,7 +32,13 @@ public class BooksController(
       })
       .ToList();
 
-    return View(bookCards);
+    return View(new BookCatalogueViewModel
+    {
+      Search = search,
+      CategoryId = categoryId,
+      Categories = await categoryDropDownService.GetSelectList(),
+      Books = bookCards
+    });
   }
 
   [Authorize(Roles = nameof(Role.Admin))]
