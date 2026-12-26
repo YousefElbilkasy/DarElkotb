@@ -1,6 +1,6 @@
 # Project: DarElkotb
 
-Comprehensive guide to set up, run, and develop this ASP.NET Core MVC application (an electronic library).
+Comprehensive guide to set up, run, and develop this ASP.NET Core MVC application (an online store for printed books, paid for with cash on delivery).
 
 Main project file: `DarElkotb.csproj`
 
@@ -8,7 +8,7 @@ Main project file: `DarElkotb.csproj`
 
 ## Overview
 
-This is an ASP.NET Core MVC web application (targeting .NET 9) for managing books, authors, publishers, categories and users via ASP.NET Identity.
+This is an ASP.NET Core MVC web application (targeting .NET 9) with an Arabic, right-to-left interface. It shows a catalogue of books, lets an admin manage them, and signs people in with ASP.NET Identity. Ordering is being built; see the open issues.
 
 Key features:
 
@@ -144,15 +144,21 @@ The host must provide the connection string under the name `DefaultConnection`, 
 
 ## Tests
 
-There are no test projects included. To add tests, create an xUnit/NUnit project, add it to the solution, and write unit/integration tests for services and repositories.
+The tests in `tests/DarElkotb.Tests` start the whole application in memory and talk to it over HTTP, as a visitor, a customer and an admin.
+
+```powershell
+dotnet test DarElkotb.slnx
+```
+
+They need SQL Server. Each run creates a database of its own and drops it afterwards, and never reads user secrets. They use LocalDB unless the `DARELKOTB_TEST_SQLSERVER` environment variable names another server (a connection string without a database).
+
+GitHub Actions (`.github/workflows/ci.yml`) builds the solution and runs the tests on every pull request.
 
 ---
 
 ## Recommended improvements
 
 - Move sensitive connection strings to environment variables or a secrets manager.
-- Add automated CI (GitHub Actions) to build the solution and optionally run `dotnet ef migrations` checks.
-- Add unit and integration tests for repository and service layers.
 
 ---
 
