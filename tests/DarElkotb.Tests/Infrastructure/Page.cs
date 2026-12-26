@@ -1,4 +1,5 @@
 using System.Net;
+using AngleSharp.Dom;
 using AngleSharp.Html.Dom;
 using AngleSharp.Html.Parser;
 
@@ -7,7 +8,18 @@ namespace DarElkotb.Tests.Infrastructure;
 /// <summary>A response as the person who asked for it sees it, after any redirects.</summary>
 public record Page(HttpStatusCode Status, string Path, IHtmlDocument Document)
 {
-  public string Text => Document.Body?.TextContent ?? string.Empty;
+  /// <summary>The words on the page, without the contents of styles and scripts.</summary>
+  public string Text
+  {
+    get
+    {
+      var body = (IElement)Document.Body!.Clone();
+      foreach (var hidden in body.QuerySelectorAll("style, script").ToList())
+        hidden.Remove();
+
+      return body.TextContent;
+    }
+  }
 
   /// <summary>Everything that was sent, including the head, with Arabic letters readable.</summary>
   public string Source => Document.DocumentElement.OuterHtml;

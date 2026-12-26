@@ -5,11 +5,6 @@ namespace DarElkotb.Services;
 public class AccountService(SignInManager<IdentityUser<int>> signInManager, UserManager<IdentityUser<int>> userManager)
   : IAccountService
 {
-  public Task<bool> ForgotPassword(string email)
-  {
-    throw new NotImplementedException();
-  }
-
   public async Task<SignInResult?> Login(LoginDto loginDto)
   {
     var result = await signInManager.PasswordSignInAsync(loginDto.Email, loginDto.Password, loginDto.RememberMe, false);

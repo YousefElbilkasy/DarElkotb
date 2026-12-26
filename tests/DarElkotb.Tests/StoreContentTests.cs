@@ -22,6 +22,48 @@ public class StoreContentTests(StoreApp app)
       AssertNoneOf(page, "مكتبة", "مكتبت", "رقمي");
   }
 
+  [Fact]
+  public async Task The_home_page_shows_no_invented_figures_or_offers()
+  {
+    await app.Store.ClearBooksAsync();
+    await app.Store.AddBookAsync("كتاب في علم الفلك");
+
+    var page = await app.CreateVisitor().OpenAsync("/");
+
+    // Books, readers, rating and savings, then the claims about payment and offers
+    string[] claims = ["+1000", "1200+", "5000+", "آلاف", "4.8", "40%", "100%", "خيارات دفع", "عروض حصرية"];
+    foreach (var claim in claims)
+      Assert.DoesNotContain(claim, page.Text);
+  }
+
+  [Fact]
+  public async Task Features_that_do_not_exist_are_not_offered()
+  {
+    foreach (var page in await EveryPageAsync())
+    {
+      AssertNoneOf(page, "المفضلة", "مشاركة", "الملف الشخصي", "نسيت كلمة المرور", "أضف للسلة");
+      Assert.False(page.Has("[class*='bi-star']"), $"{page.Path} still shows a rating");
+    }
+  }
+
+  [Fact]
+  public async Task Every_link_goes_somewhere()
+  {
+    foreach (var page in await EveryPageAsync())
+    {
+      // "#" alone is only right for a link that opens a menu
+      Assert.False(page.Has("a[href='#']:not([data-bs-toggle])"), $"{page.Path} has a link to nowhere");
+    }
+  }
+
+  [Fact]
+  public async Task There_is_no_forgotten_password_page()
+  {
+    var page = await app.CreateVisitor().OpenAsync("/Accounts/ForgotPassword");
+
+    Assert.Equal(HttpStatusCode.NotFound, page.Status);
+  }
+
   /// <summary>Every page of the site, as each of the people who can open it sees it.</summary>
   private async Task<List<Page>> EveryPageAsync()
   {

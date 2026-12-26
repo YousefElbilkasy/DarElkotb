@@ -215,13 +215,6 @@
                 @User.Identity.Name
               </button>
               <ul class="dropdown-menu dropdown-menu-end">
-                <li><a class="dropdown-item" href="#">
-                  <i class="bi bi-person me-2"></i>الملف الشخصي
-                </a></li>
-                <li><a class="dropdown-item" href="#">
-                  <i class="bi bi-heart me-2"></i>المفضلة
-                </a></li>
-                <li><hr class="dropdown-divider"></li>
                 <li><a class="dropdown-item" asp-action="SignOut" asp-controller="Accounts">
                   <i class="bi bi-box-arrow-right me-2"></i>تسجيل الخروج
                 </a></li>
@@ -242,20 +235,14 @@
   <footer class="footer-modern mt-5">
     <div class="container">
       <div class="row">
-        <div class="col-md-6">
+        <div class="col-md-8">
           <div class="d-flex align-items-center mb-3">
             <img src="~/assets/images/logo-mark.svg" alt="" width="42" height="42" class="me-2">
             <h5 class="mb-0">دار الكتب</h5>
           </div>
           <p class="mb-2">متجر لبيع الكتب المطبوعة، والدفع نقدًا عند الاستلام</p>
-          <div class="social-links">
-            <a href="#" class="me-3"><i class="bi bi-facebook"></i></a>
-            <a href="#" class="me-3"><i class="bi bi-twitter"></i></a>
-            <a href="#" class="me-3"><i class="bi bi-instagram"></i></a>
-            <a href="#" class="me-3"><i class="bi bi-linkedin"></i></a>
-          </div>
         </div>
-        <div class="col-md-3">
+        <div class="col-md-4">
           <h6 class="mb-3">روابط سريعة</h6>
           <ul class="list-unstyled">
             <li class="mb-2"><a href="/" class="text-decoration-none">
@@ -264,39 +251,11 @@
             <li class="mb-2"><a asp-controller="Books" asp-action="Index" class="text-decoration-none">
               <i class="bi bi-collection me-1"></i>الكتب
             </a></li>
-            <li class="mb-2"><a href="#" class="text-decoration-none">
-              <i class="bi bi-info-circle me-1"></i>عن دار الكتب
-            </a></li>
-          </ul>
-        </div>
-        <div class="col-md-3">
-          <h6 class="mb-3">تواصل معنا</h6>
-          <ul class="list-unstyled">
-            <li class="mb-2">
-              <i class="bi bi-envelope me-2"></i>
-              info@darelkotb.com
-            </li>
-            <li class="mb-2">
-              <i class="bi bi-telephone me-2"></i>
-              +20 123 456 789
-            </li>
-            <li class="mb-2">
-              <i class="bi bi-geo-alt me-2"></i>
-              القاهرة، مصر
-            </li>
           </ul>
         </div>
       </div>
       <hr class="my-4" style="border-color: rgba(255,255,255,0.2);">
-      <div class="row align-items-center">
-        <div class="col-md-6">
-          <p class="mb-0">&copy; 2025 دار الكتب. جميع الحقوق محفوظة.</p>
-        </div>
-        <div class="col-md-6 text-md-end">
-          <a href="#" class="text-decoration-none me-3">سياسة الخصوصية</a>
-          <a href="#" class="text-decoration-none">شروط الاستخدام</a>
-        </div>
-      </div>
+      <p class="mb-0">&copy; 2025 دار الكتب. جميع الحقوق محفوظة.</p>
     </div>
   </footer>
 
