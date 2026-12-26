@@ -117,9 +117,8 @@
     width: 100%;
   }
   
-  .file-input-wrapper input[type=file] {
-    position: absolute;
-    left: -9999px;
+  .file-input-wrapper input:focus-visible + .file-input-label {
+    border-color: white;
   }
   
   .file-input-label {
@@ -261,7 +260,7 @@
             <i class="bi bi-image me-2"></i>صورة الغلاف
           </label>
           <div class="file-input-wrapper">
-            <input class="form-control" type="file" asp-for="CoverImage" id="Cover"
+            <input class="visually-hidden" type="file" asp-for="CoverImage" id="Cover"
               accept="@ImageFolderSettings.AllowedExtensions">
             <label for="Cover" class="file-input-label">
               <i class="bi bi-cloud-upload me-2"></i>اختر صورة الغلاف

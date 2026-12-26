@@ -23,7 +23,7 @@ Key features:
 
 - .NET 9 SDK installed (verify with `dotnet --info`)
 - SQL Server or LocalDB available
-- (Optional) `dotnet-ef` tool for migrations management
+- (Optional) `dotnet-ef` tool for migrations management, pinned to the project's EF Core version in `.config/dotnet-tools.json`
 
 ---
 
@@ -32,12 +32,10 @@ Key features:
 Run in PowerShell from the project root:
 
 ```powershell
-# If not already installed
-dotnet tool install --global dotnet-ef
-dotnet add package Microsoft.EntityFrameworkCore.Design
+dotnet tool restore
 ```
 
-You may need to run PowerShell as Administrator to install a global tool.
+This installs the pinned `dotnet-ef` for this project only. A newer global `dotnet-ef` can't load a .NET 9 project.
 
 ---
 
@@ -131,6 +129,8 @@ dotnet publish -c Release -o ./publish
 ```
 
 Deploy the `publish` folder to IIS, Azure App Service, or your host of choice.
+
+The host must provide the connection string under the name `DefaultConnection`, or the app stops at startup. Publish profiles made before the name changed still send it as `MonasterConnection`: rename it in the profile's `.pubxml.user` file, and in the host's settings if it is set there.
 
 ---
 

@@ -10,19 +10,8 @@ namespace DarElkotb.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.UpdateData(
-                table: "Authors",
-                keyColumn: "Id",
-                keyValue: 2,
-                column: "ProfileImage",
-                value: "default.jpg");
-
-            migrationBuilder.UpdateData(
-                table: "Authors",
-                keyColumn: "Id",
-                keyValue: 3,
-                column: "ProfileImage",
-                value: "default.jpg");
+            // Only the empty portraits are replaced, so one that was set by hand is kept
+            migrationBuilder.Sql("UPDATE [Authors] SET [ProfileImage] = N'default.jpg' WHERE [Id] IN (2, 3) AND [ProfileImage] = N'';");
         }
 
         /// <inheritdoc />

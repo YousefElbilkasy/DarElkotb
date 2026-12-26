@@ -28,14 +28,21 @@ namespace DarElkotb.Migrations
                         (5, 5, 2, 1, N'ershad_etiqad.jpg', N'كتاب في العقيدة الصحيحة.', 30.00, CAST('2002-01-01' AS datetime2), N'الإرشاد إلى صحيح الاعتقاد')
                     ) AS [demo] ([Id], [AuthorId], [CategoryId], [PublisherId], [CoverImage], [Description], [Price], [PublishDate], [Title]))
                 AND NOT EXISTS (
-                    SELECT [Id], [Name] FROM [Authors]
+                    SELECT [Id], [Name], [Bio], [ProfileImage] FROM [Authors]
                     EXCEPT SELECT * FROM (VALUES
-                        (1, N'محمد بن صالح العثيمين'), (2, N'ابن تيمية'), (3, N'ابن القيم الجوزية'),
-                        (4, N'محمد ناصر الدين الألباني'), (5, N'صالح الفوزان'), (6, N'ياسر البرهامي')
-                    ) AS [demo] ([Id], [Name]))
+                        (1, N'محمد بن صالح العثيمين', N'عالم سعودي وفقيه وأستاذ جامعي.', N'othaymeen.jpg'),
+                        (2, N'ابن تيمية', N'عالم مسلم مجتهد وفقيه ومفسر.', N'default.jpg'),
+                        (3, N'ابن القيم الجوزية', N'عالم مسلم وفقيه ومفسر.', N'default.jpg'),
+                        (4, N'محمد ناصر الدين الألباني', N'محدث وفقيه سوري.', N'albani.jpg'),
+                        (5, N'صالح الفوزان', N'عالم سعودي وعضو هيئة كبار العلماء.', N'fawzan.jpg'),
+                        (6, N'ياسر البرهامي', N'عالم مصري ودكتور أطفال.', N'borhamy.jpg')
+                    ) AS [demo] ([Id], [Name], [Bio], [ProfileImage]))
                 AND NOT EXISTS (
-                    SELECT [Id], [Name] FROM [Publishers]
-                    EXCEPT SELECT * FROM (VALUES (1, N'دار ابن الجوزي'), (2, N'دار السلام')) AS [demo] ([Id], [Name]))
+                    SELECT [Id], [Name], [Description], [ContactEmail], [Address], [IconImage] FROM [Publishers]
+                    EXCEPT SELECT * FROM (VALUES
+                        (1, N'دار ابن الجوزي', N'دار نشر إسلامية سعودية.', N'info@ibnaljawzi.com', N'الرياض، السعودية', N'ibnaljawzi.png'),
+                        (2, N'دار السلام', N'دار نشر إسلامية مصرية.', N'info@daralsalam.com', N'القاهرة، مصر', N'daralsalam.png')
+                    ) AS [demo] ([Id], [Name], [Description], [ContactEmail], [Address], [IconImage]))
                 AND NOT EXISTS (
                     SELECT [Id], [Name] FROM [Categories]
                     EXCEPT SELECT * FROM (VALUES (1, N'فقه'), (2, N'عقيدة'), (3, N'حديث'), (4, N'تزكية')) AS [demo] ([Id], [Name]))
