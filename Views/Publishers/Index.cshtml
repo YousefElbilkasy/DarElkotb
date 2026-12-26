@@ -27,7 +27,7 @@
             }
             @if (publisher.ContactEmail != "")
             {
-              <span class="small text-muted d-block" dir="ltr">@publisher.ContactEmail</span>
+              <span class="small text-muted d-block"><bdi dir="ltr">@publisher.ContactEmail</bdi></span>
             }
           </div>
           <partial name="_EntryActions" model="(publisher.Id, publisher.Name)" />
