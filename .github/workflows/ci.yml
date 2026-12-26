@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Build
+        run: dotnet build DarElkotb.slnx --configuration Release
+
+      # The password is made up for this run and lives only as long as the runner does
+      - name: Start SQL Server
+        run: |
+          password="Ci-$(openssl rand -hex 16)"
+          echo "::add-mask::$password"
+          docker run --detach --name sqlserver --publish 1433:1433 \
+            --env ACCEPT_EULA=Y --env "MSSQL_SA_PASSWORD=$password" \
+            mcr.microsoft.com/mssql/server:2022-latest
+
+          for attempt in $(seq 1 60); do
+            if docker exec sqlserver /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$password" -Q "SELECT 1" > /dev/null 2>&1; then
+              echo "DARELKOTB_TEST_SQLSERVER=Server=localhost;User ID=sa;Password=$password;TrustServerCertificate=true" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            sleep 2
+          done
+
+          docker logs sqlserver
+          exit 1
+
+      - name: Test
+        run: dotnet test DarElkotb.slnx --configuration Release --no-build

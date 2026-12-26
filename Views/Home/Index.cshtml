@@ -1,4 +1,4 @@
-﻿@model Book
+﻿@model Book?
 @{
   ViewData["Title"] = "الصفحة الرئيسية";
 }
@@ -91,8 +91,8 @@
       <div class="col-lg-6">
         <div class="fade-in">
           <h1 class="hero-title mb-4">دار الكتب</h1>
-          <p class="lead fs-4 mb-4 text-light">مكتبة إلكترونية مبهرة تضم مجموعة استثنائية من الكتب المختارة بعناية.
-            اكتشف عالمًا من المعرفة والثقافة في مكان واحد.</p>
+          <p class="lead fs-4 mb-4 text-light">متجر لبيع الكتب المطبوعة في كل المجالات،
+            والدفع نقدًا عند الاستلام.</p>
           <div class="d-flex flex-wrap gap-3 mt-4">
             <a class="btn btn-light btn-lg px-5 py-3 pulse-btn" asp-controller="Books" asp-action="Index">
               <i class="bi bi-book me-2"></i>تصفح الكتب
@@ -103,38 +103,38 @@
           </div>
         </div>
       </div>
-      <div class="col-lg-6 d-none d-lg-block">
-        <div class="floating-card">
-          <div class="glass-card p-4 text-white">
-            <div class="d-flex align-items-center gap-4">
-              <div class="position-relative">
-                <img src="~/assets/images/books/@Model.CoverImage" alt="book"
-                     class="rounded shadow-lg" style="width:120px;height:160px;object-fit:cover;"/>
-                <div class="position-absolute top-0 start-0 bg-success text-white px-2 py-1 rounded-end"
-                     style="font-size: 0.75rem;">
-                  جديد
+      @* The featured Book needs a wide screen; the empty store message shows on every screen *@
+      <div class="col-lg-6 @(Model is null ? "" : "d-none d-lg-block")">
+        @if (Model is null)
+        {
+          <div class="glass-card p-4 text-center text-light">
+            <i class="bi bi-book fs-1 d-block mb-3"></i>
+            <p class="mb-0 fs-5">لا توجد كتب معروضة للبيع حاليًا</p>
+          </div>
+        }
+        else
+        {
+          <div class="floating-card">
+            <div class="glass-card p-4 text-white">
+              <div class="d-flex align-items-center gap-4">
+                <div class="position-relative">
+                  <img src="~/assets/images/books/@Model.CoverImage" alt="book"
+                       class="rounded shadow-lg" style="width:120px;height:160px;object-fit:cover;"/>
                 </div>
-              </div>
-              <div class="flex-grow-1">
-                <h4 class="mb-2 text-light">@Model.Title</h4>
-                <p class="mb-2 text-white-50">
-                  <i class="bi bi-person me-1"></i>@Model.Author.Name
-                </p>
-                <p class="mb-3 text-light small">@Model.Description</p>
-                <div class="d-flex justify-content-between align-items-center">
-                  <span class="badge bg-primary px-3 py-2">@Model.Price ج.م</span>
-                  <div class="text-warning">
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-half"></i>
+                <div class="flex-grow-1">
+                  <h4 class="mb-2 text-light">@Model.Title</h4>
+                  <p class="mb-2 text-white-50">
+                    <i class="bi bi-person me-1"></i>@Model.Author.Name
+                  </p>
+                  <p class="mb-3 text-light small">@Model.Description</p>
+                  <div>
+                    <span class="badge bg-primary px-3 py-2">@Model.Price ج.م</span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
+        }
       </div>
     </div>
   </div>
@@ -152,9 +152,9 @@
   <div class="container">
     <div class="text-center mb-5">
       <h2 class="display-4 fw-bold text-primary mb-3">
-        <i class="bi bi-gem me-3"></i>مميزات استثنائية
+        <i class="bi bi-gem me-3"></i>متجر للكتب المطبوعة
       </h2>
-      <p class="lead text-muted">اكتشف لماذا نحن الخيار الأمثل لعشاق القراءة</p>
+      <p class="lead text-muted">ما تحتاج إلى معرفته عن دار الكتب</p>
     </div>
 
     <div class="row g-4">
@@ -165,14 +165,11 @@
           <div class="mb-4">
             <div
               class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary bg-opacity-10 p-3">
-              <i class="bi bi-collection fs-1 text-primary"></i>
+              <i class="bi bi-book fs-1 text-primary"></i>
             </div>
           </div>
-          <h4 class="fw-bold mb-3">مجموعات متنوعة</h4>
-          <p class="text-muted mb-4">آلاف الكتب في جميع التصنيفات من أفضل المؤلفين العرب والعالميين</p>
-          <div class="d-flex justify-content-center">
-            <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2">+1000 كتاب</span>
-          </div>
+          <h4 class="fw-bold mb-3">كتب مطبوعة</h4>
+          <p class="text-muted mb-0">نبيع نسخًا ورقية من الكتب، تصلك لتقرأها وتحتفظ بها.</p>
         </div>
       </div>
 
@@ -183,14 +180,11 @@
           <div class="mb-4">
             <div
               class="d-inline-flex align-items-center justify-content-center rounded-circle bg-success bg-opacity-10 p-3">
-              <i class="bi bi-credit-card fs-1 text-success"></i>
+              <i class="bi bi-cash-coin fs-1 text-success"></i>
             </div>
           </div>
-          <h4 class="fw-bold mb-3">أسعار تنافسية</h4>
-          <p class="text-muted mb-4">أفضل الأسعار مع خيارات دفع متنوعة وعروض حصرية مستمرة</p>
-          <div class="d-flex justify-content-center">
-            <span class="badge bg-success bg-opacity-10 text-success px-3 py-2">توفير 40%</span>
-          </div>
+          <h4 class="fw-bold mb-3">الدفع عند الاستلام</h4>
+          <p class="text-muted mb-0">تدفع ثمن الكتب نقدًا عندما تصلك، ولا حاجة إلى بطاقة بنكية.</p>
         </div>
       </div>
 
@@ -201,14 +195,11 @@
           <div class="mb-4">
             <div
               class="d-inline-flex align-items-center justify-content-center rounded-circle bg-warning bg-opacity-10 p-3">
-              <i class="bi bi-shield-check fs-1 text-warning"></i>
+              <i class="bi bi-eye fs-1 text-warning"></i>
             </div>
           </div>
-          <h4 class="fw-bold mb-3">آمان وجودة</h4>
-          <p class="text-muted mb-4">محتوى موثوق ومراجع من خبراء مع حماية كاملة لبياناتك الشخصية</p>
-          <div class="d-flex justify-content-center">
-            <span class="badge bg-warning bg-opacity-10 text-warning px-3 py-2">مضمون 100%</span>
-          </div>
+          <h4 class="fw-bold mb-3">تصفح دون حساب</h4>
+          <p class="text-muted mb-0">اطّلع على الكتب وأسعارها ومؤلفيها دون أن تسجّل.</p>
         </div>
       </div>
     </div>
@@ -222,44 +213,18 @@
     <div class="row justify-content-center">
       <div class="col-lg-8">
         <div class="mb-4">
-          <i class="bi bi-rocket-takeoff fs-1 text-white mb-3 d-block"></i>
-          <h2 class="display-4 fw-bold text-white mb-4">ابدأ رحلتك الآن</h2>
-          <p class="lead text-white mb-5">انضم إلى آلاف القراء واكتشف عالمًا لا نهائيًا من المعرفة والثقافة</p>
+          <i class="bi bi-book-half fs-1 text-white mb-3 d-block"></i>
+          <h2 class="display-4 fw-bold text-white mb-4">اختر كتابك القادم</h2>
+          <p class="lead text-white mb-5">تصفح الكتب المعروضة في المتجر وأسعارها.</p>
         </div>
 
         <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center align-items-center">
           <a class="btn btn-light btn-lg px-5 py-3 fw-bold" asp-controller="Books" asp-action="Index">
-            <i class="bi bi-book me-2"></i>استكشف المكتبة
+            <i class="bi bi-book me-2"></i>تصفح كل الكتب
           </a>
           <a class="btn btn-outline-light btn-lg px-5 py-3" asp-controller="Accounts" asp-action="Register">
             <i class="bi bi-person-plus me-2"></i>انضم إلينا
           </a>
-        </div>
-
-        <div class="mt-5 pt-4">
-          <div class="row text-center text-white">
-            <div class="col-md-4">
-              <div class="mb-2">
-                <i class="bi bi-people fs-2"></i>
-              </div>
-              <h4 class="fw-bold">5000+</h4>
-              <p class="small opacity-75">قارئ سعيد</p>
-            </div>
-            <div class="col-md-4">
-              <div class="mb-2">
-                <i class="bi bi-book-half fs-2"></i>
-              </div>
-              <h4 class="fw-bold">1200+</h4>
-              <p class="small opacity-75">كتاب متاح</p>
-            </div>
-            <div class="col-md-4">
-              <div class="mb-2">
-                <i class="bi bi-star fs-2"></i>
-              </div>
-              <h4 class="fw-bold">4.8</h4>
-              <p class="small opacity-75">تقييم المستخدمين</p>
-            </div>
-          </div>
         </div>
       </div>
     </div>

@@ -49,8 +49,6 @@ namespace DarElkotb.Controllers
       return View(model);
     }
 
-    public IActionResult ForgotPassword() => View();
-
     public IActionResult AccessDenied() => View();
 
     // GET: Accounts/SignOut
