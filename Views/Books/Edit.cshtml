@@ -4,9 +4,6 @@
   ViewData["Title"] = "تعديل الكتاب";
 }
 
-<link href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.2/dist/minty/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
-
 <style>
   .edit-book-container {
     background: linear-gradient(135deg, rgba(248, 249, 250, 0.9), rgba(233, 236, 239, 0.7));
@@ -102,7 +99,7 @@
     background: linear-gradient(135deg, #ffc107, #fd7e14);
     color: white;
     border: none;
-    border-radius: 15px 0 0 15px;
+    border-radius: 15px;
   }
   
   .file-input-wrapper {
@@ -220,7 +217,7 @@
             <span class="input-group-text">
               <i class="bi bi-tag"></i>
             </span>
-            <input type="number" step="0.01" class="form-control" asp-for="Price" value="@Model.Price" placeholder="0.00">
+            <input type="number" step="0.01" class="form-control" asp-for="Price" placeholder="0.00">
             <span class="input-group-text">ج.م</span>
           </div>
           <span asp-validation-for="Price" class="text-danger small"></span>
@@ -355,7 +352,7 @@
           $('.cover-preview').attr('src', currentObjectUrl);
           
           // Update file label
-          $('.file-input-label').html('<i class="bi bi-check-circle me-2"></i>تم اختيار صورة جديدة: ' + file.name);
+          $('.file-input-label').text('تم اختيار صورة جديدة: ' + file.name).prepend('<i class="bi bi-check-circle me-2"></i>');
           $('.file-input-label').css('background', 'linear-gradient(135deg, #28a745, #20c997)');
           
           // Update badge

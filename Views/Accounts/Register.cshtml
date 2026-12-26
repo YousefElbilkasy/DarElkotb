@@ -3,9 +3,6 @@
   ViewData["Title"] = "إنشاء حساب جديد";
 }
 
-<link href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.2/dist/minty/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
-
 <style>
   .register-hero {
     background: linear-gradient(135deg, #A569BD 0%, #5DADE2 50%, #78C2AD 100%);
@@ -227,7 +224,7 @@
                 <label asp-for="Email">البريد الإلكتروني</label>
                 <div class="position-relative">
                   <i class="bi bi-envelope input-icon"></i>
-                  <input asp-for="Email" class="form-control text-start" placeholder="example@domain.com" />
+                  <input asp-for="Email" class="form-control" dir="ltr" placeholder="example@domain.com" />
                 </div>
                 <span asp-validation-for="Email" class="text-danger small d-block mt-1"></span>
               </div>
@@ -236,7 +233,7 @@
                 <label asp-for="Password">كلمة المرور</label>
                 <div class="position-relative">
                   <i class="bi bi-lock input-icon"></i>
-                  <input asp-for="Password" class="form-control text-start" placeholder="••••••••" id="password" />
+                  <input asp-for="Password" class="form-control" dir="ltr" placeholder="••••••••" id="password" />
                   <button type="button" class="btn btn-link position-absolute" style="right: 1rem; top: 50%; transform: translateY(-50%); z-index: 3; color: #A569BD;" onclick="togglePassword('password', this)">
                     <i class="bi bi-eye"></i>
                   </button>
@@ -254,7 +251,7 @@
                 <label asp-for="ConfirmPassword">تأكيد كلمة المرور</label>
                 <div class="position-relative">
                   <i class="bi bi-lock-fill input-icon"></i>
-                  <input asp-for="ConfirmPassword" class="form-control text-start" placeholder="••••••••" id="confirmPassword" />
+                  <input asp-for="ConfirmPassword" class="form-control" dir="ltr" placeholder="••••••••" id="confirmPassword" />
                   <button type="button" class="btn btn-link position-absolute" style="right: 1rem; top: 50%; transform: translateY(-50%); z-index: 3; color: #A569BD;" onclick="togglePassword('confirmPassword', this)">
                     <i class="bi bi-eye"></i>
                   </button>
