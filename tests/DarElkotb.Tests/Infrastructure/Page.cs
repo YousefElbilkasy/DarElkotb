@@ -25,6 +25,15 @@ public record Page(HttpStatusCode Status, string Path, IHtmlDocument Document)
   public string Source => Document.DocumentElement.OuterHtml;
 
   public bool Has(string selector) => Document.QuerySelector(selector) is not null;
+
+  /// <summary>The addresses on this site that the page links to. Links within the page are left out.</summary>
+  public IEnumerable<string> Links =>
+    from anchor in Document.QuerySelectorAll("a[href]")
+    let href = anchor.GetAttribute("href")!
+    where !href.StartsWith('#')
+    let target = new Uri(new Uri(StoreApp.Address, Path), href)
+    where target.Host == StoreApp.Address.Host
+    select target.PathAndQuery;
 }
 
 public static class PageExtensions

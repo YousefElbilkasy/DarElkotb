@@ -18,7 +18,7 @@ public class StoreContentTests(StoreApp app)
   [Fact]
   public async Task No_page_calls_the_store_a_library()
   {
-    foreach (var page in await EveryPageAsync())
+    foreach (var (_, page) in await EveryPageAsync())
       AssertNoneOf(page, "مكتبة", "مكتبت", "رقمي");
   }
 
@@ -39,7 +39,7 @@ public class StoreContentTests(StoreApp app)
   [Fact]
   public async Task Features_that_do_not_exist_are_not_offered()
   {
-    foreach (var page in await EveryPageAsync())
+    foreach (var (_, page) in await EveryPageAsync())
     {
       AssertNoneOf(page, "المفضلة", "مشاركة", "الملف الشخصي", "نسيت كلمة المرور", "أضف للسلة");
       Assert.False(page.Has("[class*='bi-star']"), $"{page.Path} still shows a rating");
@@ -49,12 +49,29 @@ public class StoreContentTests(StoreApp app)
   [Fact]
   public async Task Every_link_goes_somewhere()
   {
-    foreach (var page in await EveryPageAsync())
+    // Each link once for each person who is shown it, with the page it was first seen on
+    var links = new Dictionary<(HttpClient Person, string Url), string>();
+    foreach (var (person, page) in await EveryPageAsync())
     {
       // "#" alone is only right for a link that opens a menu
       Assert.False(page.Has("a[href='#']:not([data-bs-toggle])"), $"{page.Path} has a link to nowhere");
+
+      foreach (var url in page.Links.Where(IsSafeToOpen))
+        links.TryAdd((person, url), page.Path);
+    }
+
+    foreach (var ((person, url), from) in links)
+    {
+      var target = await person.OpenAsync(url);
+
+      Assert.True(target.Status == HttpStatusCode.OK, $"{from} links to {url}, which answers {(int)target.Status}");
     }
   }
+
+  // Signing out would turn the person into a Visitor, and a test must never delete through a link
+  private static bool IsSafeToOpen(string url) =>
+    !url.StartsWith("/Accounts/SignOut", StringComparison.OrdinalIgnoreCase)
+    && !url.Contains("/Delete", StringComparison.OrdinalIgnoreCase);
 
   [Fact]
   public async Task There_is_no_forgotten_password_page()
@@ -65,7 +82,7 @@ public class StoreContentTests(StoreApp app)
   }
 
   /// <summary>Every page of the site, as each of the people who can open it sees it.</summary>
-  private async Task<List<Page>> EveryPageAsync()
+  private async Task<List<(HttpClient Person, Page Page)>> EveryPageAsync()
   {
     await app.Store.ClearBooksAsync();
     var book = await app.Store.AddBookAsync("كتاب في علم الفلك");
@@ -78,7 +95,7 @@ public class StoreContentTests(StoreApp app)
       (await app.SignInAdminAsync(), [.. shoppingPages, "/Books/Add", $"/Books/Edit/{book}"])
     };
 
-    var pages = new List<Page>();
+    var pages = new List<(HttpClient, Page)>();
     foreach (var (person, urls) in visits)
     {
       foreach (var url in urls)
@@ -86,7 +103,7 @@ public class StoreContentTests(StoreApp app)
         var page = await person.OpenAsync(url);
         Assert.Equal(HttpStatusCode.OK, page.Status);
         Assert.Equal(url, page.Path);
-        pages.Add(page);
+        pages.Add((person, page));
       }
     }
 

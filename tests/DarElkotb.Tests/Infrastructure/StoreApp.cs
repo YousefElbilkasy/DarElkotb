@@ -24,11 +24,13 @@ public class StoreApp : WebApplicationFactory<Program>, IAsyncLifetime
   private readonly string _adminEmail = "admin@example.test";
   private readonly string _adminPassword = NewPassword();
 
+  public static Uri Address { get; } = new("https://localhost");
+
   public StoreState Store => new(Services);
 
   /// <summary>Someone who is not signed in.</summary>
   public HttpClient CreateVisitor() =>
-    CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost") });
+    CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = Address });
 
   /// <summary>A new account, registered and signed in through the Register page.</summary>
   public async Task<HttpClient> SignInCustomerAsync()
