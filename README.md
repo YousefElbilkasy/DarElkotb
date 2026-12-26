@@ -125,7 +125,7 @@ Make sure to include a `default.png` fallback image in the authors and books ima
 Publish with Visual Studio Publish or via CLI:
 
 ```powershell
-dotnet publish -c Release -o ./publish
+dotnet publish DarElkotb.csproj -c Release -o ./publish
 ```
 
 Deploy the `publish` folder to IIS, Azure App Service, or your host of choice.
@@ -172,7 +172,3 @@ Contributions are welcome. Create an Issue first, then open a PR. Follow coding 
 
 - EF Core docs: https://aka.ms/efcore-docs
 - ASP.NET Core docs: https://learn.microsoft.com/aspnet/core
-
----
-
-If you'd like, I can also add a GitHub Actions workflow that runs `dotnet build` (and an EF migration check) on push/PR — want me to add it?
