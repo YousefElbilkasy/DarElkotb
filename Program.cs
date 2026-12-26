@@ -1,5 +1,9 @@
+using System.Globalization;
 using DarElkotb.Helpers.Seeders;
 using Microsoft.AspNetCore.Identity;
+
+// Number and date inputs need one fixed format, whatever language the server is set to
+CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -27,16 +31,19 @@ builder.Services.AddScoped<UnitOfRepositories>();
 
 var app = builder.Build();
 
-// Create or update the database, then insert Roles
+// Create or update the database, then fill an empty catalogue
 using var scope = app.Services.CreateScope();
-await scope.ServiceProvider.GetRequiredService<ApplicationDbContext>().Database.MigrateAsync();
+var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+await context.Database.MigrateAsync();
+await CatalogueSeeder.SeedAsync(context);
 
+// insert Roles
 var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole<int>>>();
 await IdentitySeeder.SeedRolesAsync(roleManager);
 
 // insert Admin User
 var userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser<int>>>();
-await IdentitySeeder.SeedAdminUserAsync(userManager, app.Configuration);
+await IdentitySeeder.SeedAdminUserAsync(userManager, app.Configuration, app.Logger);
 
 
 // Configure the HTTP request pipeline.
