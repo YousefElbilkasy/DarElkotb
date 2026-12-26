@@ -1,0 +1,18 @@
+@model PublisherViewModel
+@{
+  ViewData["Title"] = "تعديل ناشر";
+}
+
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <h1 class="h3 mb-3">@ViewData["Title"]</h1>
+    <form asp-action="Edit" method="post" class="card card-body shadow-sm">
+      <partial name="_Fields" model="Model" />
+      <partial name="_FormButtons" />
+    </form>
+  </div>
+</div>
+
+@section Scripts {
+  <partial name="_ValidationScriptsPartial" />
+}

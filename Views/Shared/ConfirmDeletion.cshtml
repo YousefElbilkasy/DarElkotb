@@ -1,0 +1,26 @@
+@model ConfirmDeletionViewModel
+@{
+  ViewData["Title"] = Model.Heading;
+}
+
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card card-body shadow-sm">
+      <h1 class="h4 mb-3">@ViewData["Title"]</h1>
+      @if (Model.Refusal is null)
+      {
+        <p class="text-break">هل تريد حذف «@Model.Name»؟ لا يمكن التراجع بعد الحذف.</p>
+        <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-flex flex-wrap gap-2">
+          <button type="submit" class="btn btn-danger">تأكيد الحذف</button>
+          <a asp-action="Index" class="btn btn-outline-secondary">إلغاء</a>
+        </form>
+      }
+      else
+      {
+        <p class="fw-semibold text-break">@Model.Name</p>
+        <div class="alert alert-danger" role="alert">@Model.Refusal</div>
+        <a asp-action="Index" class="btn btn-outline-secondary align-self-start">رجوع إلى القائمة</a>
+      }
+    </div>
+  </div>
+</div>

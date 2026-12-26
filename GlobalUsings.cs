@@ -1,5 +1,6 @@
 global using DarElkotb.ViewModels.BookDTOs;
 global using DarElkotb.ViewModels.AccountDTOs;
+global using DarElkotb.ViewModels.CatalogueDTOs;
 global using DarElkotb.Services;
 global using DarElkotb.Services.DropDownServices;
 global using DarElkotb.Data;

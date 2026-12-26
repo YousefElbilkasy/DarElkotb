@@ -1,0 +1,12 @@
+@model (int Id, string Name)
+
+<div class="d-flex gap-2">
+  <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-primary"
+     aria-label="تعديل @Model.Name">
+    <i class="bi bi-pencil me-1"></i>تعديل
+  </a>
+  <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-danger"
+     aria-label="حذف @Model.Name">
+    <i class="bi bi-trash me-1"></i>حذف
+  </a>
+</div>
