@@ -1,5 +1,3 @@
-using System;
-
 namespace DarElkotb.Settings;
 
 public static class ImageFolderSettings

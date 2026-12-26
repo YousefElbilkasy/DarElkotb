@@ -2,10 +2,10 @@ namespace DarElkotb.Repository;
 
 public class GenericRepository<TEntity> where TEntity : class
 {
-  private readonly AppDbContext _context;
+  private readonly ApplicationDbContext _context;
   private readonly DbSet<TEntity> _dbSet;
 
-  public GenericRepository(AppDbContext context)
+  public GenericRepository(ApplicationDbContext context)
   {
     _context = context;
     _dbSet = _context.Set<TEntity>();

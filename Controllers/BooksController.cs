@@ -1,31 +1,22 @@
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace MyApp.Namespace
+namespace DarElkotb.Controllers;
+
+public class BooksController(
+  IDropDownService<Category> categoryDropDownService,
+  IDropDownService<Author> authorDropDownService,
+  IDropDownService<Publisher> publisherDropDownService,
+  IBookService bookService)
+  : Controller
 {
-  public class BooksController : Controller
+  // GET: BooksController
+  [HttpGet]
+  public async Task<ActionResult> Index()
   {
-    private readonly IDropDownService<Category> _categoryDropDownService;
-    private readonly IDropDownService<Author> _authorDropDownService;
-    private readonly IDropDownService<Publisher> _publisherDropDownService;
-    private readonly IBookService _bookService;
+    var books = await bookService.GetAll();
 
-    public BooksController(IDropDownService<Category> categoryDropDownService, IDropDownService<Author> authorDropDownService, IDropDownService<Publisher> publisherDropDownService, IBookService bookService)
-    {
-      _categoryDropDownService = categoryDropDownService;
-      _authorDropDownService = authorDropDownService;
-      _publisherDropDownService = publisherDropDownService;
-      _bookService = bookService;
-    }
-
-    // GET: BooksController
-    [HttpGet]
-    public async Task<ActionResult> Index()
-    {
-      var books = await _bookService.GetAll();
-
-      var bookCards = books
+    var bookCards = books
       .Select(b => new BookCardForIndexViewModel
       {
         Id = b.Id,
@@ -39,107 +30,110 @@ namespace MyApp.Namespace
         PublisherId = b.PublisherId,
         Publisher = b.Publisher
       })
-        .ToList();
+      .ToList();
 
-      return View(bookCards);
-    }
+    return View(bookCards);
+  }
 
-    [Authorize(Roles = nameof(Role.Admin))]
-    [HttpGet]
-    public async Task<ActionResult> Add()
+  [Authorize(Roles = nameof(Role.Admin))]
+  [HttpGet]
+  public async Task<ActionResult> Add()
+  {
+    AddBookViewModel model = new()
     {
-      AddBookViewModel model = new()
-      {
-        Authors = await _authorDropDownService.GetSelectList(),
+      Authors = await authorDropDownService.GetSelectList(),
 
-        Categories = await _categoryDropDownService.GetSelectList(),
+      Categories = await categoryDropDownService.GetSelectList(),
 
-        Publishers = await _publisherDropDownService.GetSelectList()
-      };
+      Publishers = await publisherDropDownService.GetSelectList()
+    };
+    return View(model);
+  }
+
+  [Authorize(Roles = nameof(Role.Admin))]
+  [HttpPost]
+  [ValidateAntiForgeryToken]
+  public async Task<ActionResult> Add(AddBookViewModel model)
+  {
+    if (!ModelState.IsValid)
+    {
+      model.Authors = await authorDropDownService.GetSelectList();
+      model.Categories = await categoryDropDownService.GetSelectList();
+      model.Publishers = await publisherDropDownService.GetSelectList();
       return View(model);
     }
 
-    [Authorize(Roles = nameof(Role.Admin))]
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<ActionResult> Add(AddBookViewModel model)
+    await bookService.Add(model);
+
+    return RedirectToAction(nameof(Index));
+  }
+
+  [HttpGet]
+  public async Task<ActionResult> Details(int id)
+  {
+    var book = await bookService.GetById(id);
+
+    if (book == null)
+      return NotFound();
+
+    return View(book);
+  }
+
+  [Authorize(Roles = nameof(Role.Admin))]
+  [HttpGet]
+  public async Task<ActionResult> Edit(int id)
+  {
+    var book = await bookService.GetById(id);
+
+    if (book == null)
+      return NotFound();
+
+    var model = new EditBookViewModel
     {
-      if (!ModelState.IsValid)
-      {
-        model.Authors = await _authorDropDownService.GetSelectList();
-        model.Categories = await _categoryDropDownService.GetSelectList();
-        model.Publishers = await _publisherDropDownService.GetSelectList();
-        return View(model);
-      }
+      Id = book.Id,
+      Title = book.Title,
+      Description = book.Description,
+      Price = book.Price,
+      PublishDate = book.PublishDate,
+      AuthorId = book.AuthorId,
+      CategoryId = book.CategoryId,
+      PublisherId = book.PublisherId,
+      Authors = await authorDropDownService.GetSelectList(),
+      Categories = await categoryDropDownService.GetSelectList(),
+      Publishers = await publisherDropDownService.GetSelectList(),
+      CoverImageUrl = book.CoverImage
+    };
 
-      await _bookService.Add(model);
+    return View(model);
+  }
 
-      return RedirectToAction(nameof(Index));
-    }
-
-    [HttpGet]
-    public async Task<ActionResult> Details(int id)
+  [Authorize(Roles = nameof(Role.Admin))]
+  [HttpPost]
+  [ValidateAntiForgeryToken]
+  public async Task<ActionResult> Edit(EditBookViewModel model)
+  {
+    if (!ModelState.IsValid)
     {
-      var book = await _bookService.GetById(id);
-
-      if (book == null)
-        return NotFound();
-
-      return View(book);
-    }
-
-    [Authorize(Roles = nameof(Role.Admin))]
-    [HttpGet]
-    public async Task<ActionResult> Edit(int id)
-    {
-      var book = await _bookService.GetById(id);
-
-      if (book == null)
-        return NotFound();
-
-      var model = new EditBookViewModel
-      {
-        Id = book.Id,
-        Title = book.Title,
-        Description = book.Description,
-        Price = book.Price,
-        PublishDate = book.PublishDate,
-        AuthorId = book.AuthorId,
-        CategoryId = book.CategoryId,
-        PublisherId = book.PublisherId,
-        Authors = await _authorDropDownService.GetSelectList(),
-        Categories = await _categoryDropDownService.GetSelectList(),
-        Publishers = await _publisherDropDownService.GetSelectList(),
-        CoverImageUrl = book.CoverImage
-      };
-
+      model.Authors = await authorDropDownService.GetSelectList();
+      model.Categories = await categoryDropDownService.GetSelectList();
+      model.Publishers = await publisherDropDownService.GetSelectList();
+      model.CoverImageUrl = (await bookService.GetById(model.Id))?.CoverImage;
       return View(model);
     }
 
-    [Authorize(Roles = nameof(Role.Admin))]
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<ActionResult> Edit(EditBookViewModel model)
-    {
-      if (!ModelState.IsValid)
-      {
-        return View(model);
-      }
+    await bookService.Update(model);
 
-      await _bookService.Update(model);
+    return RedirectToAction(nameof(Index));
+  }
 
-      return RedirectToAction(nameof(Index));
-    }
+  // POST: BooksController/Delete/5
+  [Authorize(Roles = nameof(Role.Admin))]
+  [HttpPost]
+  [ValidateAntiForgeryToken]
+  public async Task<ActionResult> Delete(int id)
+  {
+    await bookService.Delete(id);
 
-    // POST: BooksController/Delete/5
-    [Authorize(Roles = nameof(Role.Admin))]
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<ActionResult> Delete(int id)
-    {
-      await _bookService.Delete(id);
-
-      return RedirectToAction(nameof(Index));
-    }
+    return RedirectToAction(nameof(Index));
   }
 }

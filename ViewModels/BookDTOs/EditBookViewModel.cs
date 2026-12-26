@@ -1,5 +1,7 @@
 
 using System.ComponentModel.DataAnnotations;
+using DarElkotb.Attributes;
+using DarElkotb.Settings;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace DarElkotb.ViewModels.BookDTOs;
@@ -25,7 +27,9 @@ public class EditBookViewModel
   [Display(Name = "تاريخ النشر")]
   public DateTime? PublishDate { get; set; }
 
-  [Display(Name = "صورة الغلاف")]
+  [Display(Name = "صورة الغلاف"),
+  AllowedExtension(ImageFolderSettings.AllowedExtensions),
+  AllowedSize(ImageFolderSettings.MaxFileSizeInBytes)]
   public IFormFile? CoverImage { get; set; } = default!;
   public string? CoverImageUrl { get; set; }
 

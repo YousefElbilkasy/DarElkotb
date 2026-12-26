@@ -43,12 +43,12 @@ You may need to run PowerShell as Administrator to install a global tool.
 
 ## Connection string
 
-The connection string key used by the app is `MonasterConnection` (in `appsettings.json`). Example:
+The connection string key used by the app is `DefaultConnection` (in `appsettings.json`). Example:
 
 ```json
 {
   "ConnectionStrings": {
-    "MonasterConnection": "Server=.;Database=DarElkotbDb;Trusted_Connection=True;MultipleActiveResultSets=true"
+    "DefaultConnection": "Server=.;Database=DarElkotbDb;Trusted_Connection=True;MultipleActiveResultSets=true"
   }
 }
 ```
@@ -81,7 +81,7 @@ using Microsoft.EntityFrameworkCore.Diagnostics;
 
 builder.Services.AddDbContext<AppDbContext>(options =>
   options.UseLazyLoadingProxies()
-         .UseSqlServer(builder.Configuration.GetConnectionString("MonasterConnection"))
+         .UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
          .ConfigureWarnings(w => w.Ignore(RelationalEventId.PendingModelChangesWarning))
 );
 ```

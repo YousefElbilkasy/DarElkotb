@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace DarElkotb.Migrations
 {
-    [DbContext(typeof(AppDbContext))]
+    [DbContext(typeof(ApplicationDbContext))]
     partial class AppDbContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)
@@ -56,44 +56,86 @@ namespace DarElkotb.Migrations
                         new
                         {
                             Id = 1,
-                            Bio = "عالم سعودي وفقيه وأستاذ جامعي.",
-                            Name = "محمد بن صالح العثيمين",
-                            ProfileImage = "othaymeen.jpg"
+                            Bio = "يحيى بن شرف النووي، إمام في الفقه والحديث من بلدة نوى بحوران. توفي سنة 676هـ.",
+                            Name = "الإمام النووي",
+                            ProfileImage = "annawawi.jpg"
                         },
                         new
                         {
                             Id = 2,
-                            Bio = "عالم مسلم مجتهد وفقيه ومفسر.",
-                            Name = "ابن تيمية",
-                            ProfileImage = ""
+                            Bio = "إسماعيل بن عمر بن كثير، مفسر ومحدث ومؤرخ عاش في دمشق. توفي سنة 774هـ.",
+                            Name = "الحافظ ابن كثير",
+                            ProfileImage = "ibn_kathir.jpg"
                         },
                         new
                         {
                             Id = 3,
-                            Bio = "عالم مسلم وفقيه ومفسر.",
-                            Name = "ابن القيم الجوزية",
-                            ProfileImage = ""
+                            Bio = "محمد بن إسماعيل، إمام المحدثين، وُلد في بخارى ورحل في طلب الحديث إلى أقطار كثيرة. توفي سنة 256هـ.",
+                            Name = "الإمام البخاري",
+                            ProfileImage = "albukhari.jpg"
                         },
                         new
                         {
                             Id = 4,
-                            Bio = "محدث وفقيه سوري.",
-                            Name = "محمد ناصر الدين الألباني",
-                            ProfileImage = "albani.jpg"
+                            Bio = "عبد الملك بن هشام، عالم بالأنساب واللغة وأخبار العرب، عاش في مصر. توفي في أوائل القرن الثالث الهجري.",
+                            Name = "ابن هشام",
+                            ProfileImage = "ibn_hisham.jpg"
                         },
                         new
                         {
                             Id = 5,
-                            Bio = "عالم سعودي وعضو هيئة كبار العلماء.",
-                            Name = "صالح الفوزان",
-                            ProfileImage = "fawzan.jpg"
+                            Bio = "أحمد بن عبد الحليم، عالم مجتهد وُلد في حران وعاش في دمشق، وله مؤلفات كثيرة في العقيدة والفقه. توفي سنة 728هـ.",
+                            Name = "شيخ الإسلام ابن تيمية",
+                            ProfileImage = "ibn_taymiyyah.jpg"
                         },
                         new
                         {
                             Id = 6,
-                            Bio = "عالم مصري ودكتور أطفال.",
-                            Name = "ياسر البرهامي",
-                            ProfileImage = "borhamy.jpg"
+                            Bio = "محمد بن أبي بكر، تلميذ ابن تيمية، كتب في الفقه والسيرة وأعمال القلوب. توفي سنة 751هـ.",
+                            Name = "ابن قيم الجوزية",
+                            ProfileImage = "ibn_alqayyim.jpg"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Bio = "أحمد بن علي بن حجر، حافظ عصره وصاحب «فتح الباري». توفي بالقاهرة سنة 852هـ.",
+                            Name = "ابن حجر العسقلاني",
+                            ProfileImage = "ibn_hajar.jpg"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Bio = "موفق الدين عبد الله بن أحمد، من كبار فقهاء الحنابلة. توفي بدمشق سنة 620هـ.",
+                            Name = "ابن قدامة المقدسي",
+                            ProfileImage = "ibn_qudamah.jpg"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Bio = "إمام دار الهجرة، وإليه يُنسب المذهب المالكي. توفي بالمدينة المنورة سنة 179هـ.",
+                            Name = "الإمام مالك بن أنس",
+                            ProfileImage = "malik.jpg"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Bio = "أبو الفرج عبد الرحمن بن علي، واعظ ومؤرخ وفقيه من بغداد، ومن أكثر العلماء تأليفًا. توفي سنة 597هـ.",
+                            Name = "ابن الجوزي",
+                            ProfileImage = "ibn_aljawzi.jpg"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Bio = "محمد بن إدريس، إليه يُنسب المذهب الشافعي، ومن أوائل من صنف في أصول الفقه. توفي بمصر سنة 204هـ.",
+                            Name = "الإمام الشافعي",
+                            ProfileImage = "ashshafii.jpg"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Bio = "عبد الرحمن بن أحمد، محدث وفقيه عاش في دمشق. توفي سنة 795هـ.",
+                            Name = "ابن رجب الحنبلي",
+                            ProfileImage = "ibn_rajab.jpg"
                         });
                 });
 
@@ -151,61 +193,145 @@ namespace DarElkotb.Migrations
                         {
                             Id = 1,
                             AuthorId = 1,
-                            CategoryId = 2,
-                            CoverImage = "thlathat_osool.jpg",
-                            Description = "شرح مبسط لكتاب ثلاثة الأصول.",
-                            Price = 35.00m,
-                            PublishDate = new DateTime(1995, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CategoryId = 1,
+                            CoverImage = "riyad_alsalihin.jpg",
+                            Description = "من أكثر كتب الحديث انتشارًا في بيوت المسلمين. انتقى فيه الإمام النووي أحاديث في الأخلاق والآداب والعبادات، وصدّر كثيرًا من أبوابه بآيات من القرآن الكريم، فجاء رفيقًا يوميًا للقراءة والتربية.",
+                            Price = 180.00m,
+                            PublishDate = new DateTime(1271, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PublisherId = 1,
-                            Title = "شرح ثلاثة الأصول"
+                            Title = "رياض الصالحين"
                         },
                         new
                         {
                             Id = 2,
                             AuthorId = 2,
                             CategoryId = 2,
-                            CoverImage = "wasitiyyah.jpg",
-                            Description = "كتاب في العقيدة الإسلامية.",
-                            Price = 40.00m,
-                            PublishDate = new DateTime(1318, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            PublisherId = 2,
-                            Title = "العقيدة الواسطية"
+                            CoverImage = "tafsir_ibn_kathir.jpg",
+                            Description = "من أشهر كتب التفسير بالمأثور. يفسر ابن كثير القرآن بالقرآن، ثم بالسنة، ثم بأقوال الصحابة والتابعين، بعبارة واضحة جعلته مرجعًا لطالب العلم والقارئ معًا.",
+                            Price = 650.00m,
+                            PublishDate = new DateTime(1370, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PublisherId = 3,
+                            Title = "تفسير القرآن العظيم"
                         },
                         new
                         {
                             Id = 3,
                             AuthorId = 3,
                             CategoryId = 1,
-                            CoverImage = "zad_almaad.jpg",
-                            Description = "كتاب في السيرة والفقه.",
-                            Price = 55.00m,
-                            PublishDate = new DateTime(1350, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CoverImage = "sahih_albukhari.jpg",
+                            Description = "أصح الكتب بعد كتاب الله عند جمهور أهل العلم. انتقى الإمام البخاري أحاديثه بشروط دقيقة على مدى سنوات طويلة، ورتبها على أبواب الإيمان والعبادات والمعاملات والآداب.",
+                            Price = 520.00m,
+                            PublishDate = new DateTime(846, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PublisherId = 1,
-                            Title = "زاد المعاد في هدي خير العباد"
+                            Title = "صحيح البخاري"
                         },
                         new
                         {
                             Id = 4,
                             AuthorId = 4,
                             CategoryId = 3,
-                            CoverImage = "salat_alnabi.jpg",
-                            Description = "شرح صفة صلاة النبي ﷺ.",
-                            Price = 25.00m,
-                            PublishDate = new DateTime(1969, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            PublisherId = 2,
-                            Title = "صفة صلاة النبي"
+                            CoverImage = "sirat_ibn_hisham.jpg",
+                            Description = "من أقدم ما وصلنا في سيرة النبي ﷺ. هذّب فيه ابن هشام سيرة ابن إسحاق، فيصحب القارئ من مكة قبل البعثة إلى الهجرة وما بعدها في المدينة المنورة.",
+                            Price = 390.00m,
+                            PublishDate = new DateTime(828, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PublisherId = 1,
+                            Title = "السيرة النبوية"
                         },
                         new
                         {
                             Id = 5,
                             AuthorId = 5,
-                            CategoryId = 2,
-                            CoverImage = "ershad_etiqad.jpg",
-                            Description = "كتاب في العقيدة الصحيحة.",
-                            Price = 30.00m,
-                            PublishDate = new DateTime(2002, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CategoryId = 4,
+                            CoverImage = "aqidah_wasitiyyah.jpg",
+                            Description = "رسالة مختصرة في عقيدة أهل السنة والجماعة، كتبها شيخ الإسلام ابن تيمية إجابة لطلب أحد قضاة واسط. من أكثر المتون التي تناولها العلماء بالشرح والتدريس.",
+                            Price = 75.00m,
+                            PublishDate = new DateTime(1298, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PublisherId = 2,
+                            Title = "العقيدة الواسطية"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            AuthorId = 6,
+                            CategoryId = 6,
+                            CoverImage = "madarij_alsalikin.jpg",
+                            Description = "رحلة في منازل القلوب من اليقظة والتوبة إلى المحبة. يشرح فيه ابن القيم كتاب «منازل السائرين» للهروي، ويجمع بين عمق العلم ورقة الموعظة.",
+                            Price = 340.00m,
+                            PublishDate = new DateTime(1340, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PublisherId = 3,
+                            Title = "مدارج السالكين"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            AuthorId = 7,
+                            CategoryId = 1,
+                            CoverImage = "bulugh_almaram.jpg",
+                            Description = "مختصر جمع أصول الأدلة الحديثية للأحكام الفقهية، مع ذكر من أخرج الحديث وبيان درجته في كثير من المواضع. متن أساسي لطلاب الفقه والحديث.",
+                            Price = 160.00m,
+                            PublishDate = new DateTime(1425, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PublisherId = 1,
-                            Title = "الإرشاد إلى صحيح الاعتقاد"
+                            Title = "بلوغ المرام"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            AuthorId = 8,
+                            CategoryId = 5,
+                            CoverImage = "almughni.jpg",
+                            Description = "موسوعة في الفقه المقارن شرح بها ابن قدامة مختصر الخرقي. يعرض المسألة وأقوال الأئمة وأدلتهم ثم يرجح بينها، فصار من أهم مراجع الفقه الإسلامي.",
+                            Price = 890.00m,
+                            PublishDate = new DateTime(1210, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PublisherId = 2,
+                            Title = "المغني"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            AuthorId = 9,
+                            CategoryId = 1,
+                            CoverImage = "almuwatta.jpg",
+                            Description = "من أقدم كتب الحديث والفقه التي وصلتنا. جمع فيه الإمام مالك أحاديث النبي ﷺ وآثار الصحابة والتابعين وعمل أهل المدينة.",
+                            Price = 240.00m,
+                            PublishDate = new DateTime(770, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PublisherId = 1,
+                            Title = "الموطأ"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            AuthorId = 10,
+                            CategoryId = 6,
+                            CoverImage = "sayd_alkhatir.jpg",
+                            Description = "خواطر قيّدها ابن الجوزي كلما سنحت له: في النفس والعلم واغتنام الوقت ومحاسبة الذات. فصول قصيرة تُقرأ في دقائق ويبقى أثرها طويلًا.",
+                            Price = 170.00m,
+                            PublishDate = new DateTime(1190, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PublisherId = 3,
+                            Title = "صيد الخاطر"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            AuthorId = 11,
+                            CategoryId = 5,
+                            CoverImage = "arrisalah.jpg",
+                            Description = "من أوائل ما صُنف في علم أصول الفقه. يضع فيه الإمام الشافعي قواعد الاستدلال بالكتاب والسنة والإجماع والقياس، بلغة عربية بليغة.",
+                            Price = 210.00m,
+                            PublishDate = new DateTime(815, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PublisherId = 2,
+                            Title = "الرسالة"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            AuthorId = 12,
+                            CategoryId = 6,
+                            CoverImage = "lataif_almaarif.jpg",
+                            Description = "رفيق المسلم على مدار العام. يتتبع ابن رجب شهور السنة ومواسمها، ويذكر ما ورد في فضائلها من الأحاديث والآثار، وما يُستحب فيها من الأعمال.",
+                            Price = 220.00m,
+                            PublishDate = new DateTime(1380, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PublisherId = 3,
+                            Title = "لطائف المعارف"
                         });
                 });
 
@@ -230,21 +356,31 @@ namespace DarElkotb.Migrations
                         new
                         {
                             Id = 1,
-                            Name = "فقه"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Name = "عقيدة"
-                        },
-                        new
-                        {
-                            Id = 3,
                             Name = "حديث"
                         },
                         new
                         {
+                            Id = 2,
+                            Name = "تفسير"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "سيرة"
+                        },
+                        new
+                        {
                             Id = 4,
+                            Name = "عقيدة"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "فقه"
+                        },
+                        new
+                        {
+                            Id = 6,
                             Name = "تزكية"
                         });
                 });
@@ -290,20 +426,29 @@ namespace DarElkotb.Migrations
                         new
                         {
                             Id = 1,
-                            Address = "الرياض، السعودية",
-                            ContactEmail = "info@ibnaljawzi.com",
-                            Description = "دار نشر إسلامية سعودية.",
-                            IconImage = "ibnaljawzi.png",
-                            Name = "دار ابن الجوزي"
+                            Address = "القاهرة، مصر",
+                            ContactEmail = "sunnah@example.com",
+                            Description = "إصدارات في الحديث الشريف والسيرة النبوية.",
+                            IconImage = "",
+                            Name = "سلسلة السنة والسيرة"
                         },
                         new
                         {
                             Id = 2,
                             Address = "القاهرة، مصر",
-                            ContactEmail = "info@daralsalam.com",
-                            Description = "دار نشر إسلامية مصرية.",
-                            IconImage = "daralsalam.png",
-                            Name = "دار السلام"
+                            ContactEmail = "fiqh@example.com",
+                            Description = "متون ومراجع في الفقه وأصوله والعقيدة.",
+                            IconImage = "",
+                            Name = "سلسلة الفقه والعقيدة"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Address = "القاهرة، مصر",
+                            ContactEmail = "tafsir@example.com",
+                            Description = "كتب في تفسير القرآن الكريم وأعمال القلوب.",
+                            IconImage = "",
+                            Name = "سلسلة التفسير والتزكية"
                         });
                 });
 

@@ -2,34 +2,27 @@ using DarElkotb.Settings;
 
 namespace DarElkotb.Services;
 
-public class BookService : IBookService
+public class BookService(IWebHostEnvironment webHostEnvironment, UnitOfRepositories repositories)
+  : IBookService
 {
-  private readonly UnitOfRepositories _repositories;
-  private readonly IWebHostEnvironment _webHostEnvironment;
-  private readonly string _imagePath;
-  public BookService(IWebHostEnvironment webHostEnvironment, UnitOfRepositories repositories)
-  {
-    _webHostEnvironment = webHostEnvironment;
-    _repositories = repositories;
-    _imagePath = $"{_webHostEnvironment.WebRootPath}/{ImageFolderSettings.ImageFolder}";
-  }
+  private readonly string _imagePath = $"{webHostEnvironment.WebRootPath}/{ImageFolderSettings.ImageFolder}";
 
-  public async Task<IEnumerable<Book>> GetAll() => await _repositories.Books.GetAllAsync();
+  public async Task<IEnumerable<Book>> GetAll() => await repositories.Books.GetAllAsync();
 
   public async Task Add(AddBookViewModel book)
   {
     // Handle optional cover image
-    string coverName = string.Empty;
-    if (book.CoverImage != null && book.CoverImage.Length > 0)
+    var coverName = string.Empty;
+    if (book.CoverImage.Length > 0)
     {
       coverName = $"{Guid.NewGuid()}{Path.GetExtension(book.CoverImage.FileName)}";
       var path = Path.Combine(_imagePath, coverName);
-      using var stream = File.Create(path);
+      await using var stream = File.Create(path);
       await book.CoverImage.CopyToAsync(stream);
     }
 
     // Add the book to the repository
-    await _repositories.Books.AddAsync(new Book
+    await repositories.Books.AddAsync(new Book
     {
       Title = book.Title,
       Description = book.Description ?? "",
@@ -40,22 +33,22 @@ public class BookService : IBookService
       CategoryId = book.CategoryId,
       AuthorId = book.AuthorId
     });
-    await _repositories.SaveChangesAsync();
+    await repositories.SaveChangesAsync();
   }
 
   public async Task Update(EditBookViewModel book)
   {
     // Load existing entity
-    var existing = await _repositories.Books.GetByIdAsync(book.Id);
+    var existing = await repositories.Books.GetByIdAsync(book.Id);
     if (existing == null)
       throw new InvalidOperationException($"Book with id {book.Id} not found");
 
     // Handle optional cover image - if provided, save and replace; otherwise keep existing
-    if (book.CoverImage != null && book.CoverImage.Length > 0)
+    if (book.CoverImage is { Length: > 0 })
     {
       var coverName = $"{Guid.NewGuid()}{Path.GetExtension(book.CoverImage.FileName)}";
       var path = Path.Combine(_imagePath, coverName);
-      using var stream = File.Create(path);
+      await using var stream = File.Create(path);
       await book.CoverImage.CopyToAsync(stream);
       existing.CoverImage = coverName;
     }
@@ -69,26 +62,26 @@ public class BookService : IBookService
     existing.CategoryId = book.CategoryId;
     existing.AuthorId = book.AuthorId;
 
-    _repositories.Books.Update(existing);
-    await _repositories.SaveChangesAsync();
+    repositories.Books.Update(existing);
+    await repositories.SaveChangesAsync();
   }
 
-  public async Task<Book?> GetById(int id) => await _repositories.Books.GetByIdAsync(id);
+  public async Task<Book?> GetById(int id) => await repositories.Books.GetByIdAsync(id);
 
   public async Task Delete(int id)
   {
-    var book = await _repositories.Books.GetByIdAsync(id);
+    var book = await repositories.Books.GetByIdAsync(id);
 
     if (book == null)
       throw new InvalidOperationException($"Book with id {id} not found");
 
-    _repositories.Books.Delete(book);
-    await _repositories.SaveChangesAsync();
+    repositories.Books.Delete(book);
+    await repositories.SaveChangesAsync();
   }
 
   public async Task<Book> GetAnyBook()
   {
-    var book = await _repositories.Books.GetAnyBookAsync();
+    var book = await repositories.Books.GetAnyBookAsync();
 
     if (book == null)
       throw new InvalidOperationException("No books found");
