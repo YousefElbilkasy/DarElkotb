@@ -1,5 +1,6 @@
 using System.Linq.Expressions;
 using DarElkotb.RepositoryContract;
+using Microsoft.Data.SqlClient;
 
 namespace DarElkotb.UnitOfWork;
 
@@ -40,9 +41,19 @@ public class UnitOfRepositories(ApplicationDbContext context)
     return await TrySaveDeletionAsync() ? DeletionResult.Deleted : DeletionResult.HasBooks;
   }
 
+  // True when the deletion was saved. A Book can arrive after the check above; the database then
+  // refuses, and that must come back as false. Any other failure must still reach the error page.
   private async Task<bool> TrySaveDeletionAsync()
   {
-    await context.SaveChangesAsync();
-    return true;
+    try
+    {
+      await context.SaveChangesAsync();
+      return true;
+    }
+    // 547 is SQL Server's "a constraint refused this": here, a Book still points at the row
+    catch (DbUpdateException exception) when (exception.InnerException is SqlException { Number: 547 })
+    {
+      return false;
+    }
   }
 }
