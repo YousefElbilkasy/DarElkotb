@@ -1,3 +1,4 @@
+using System.Net;
 using DarElkotb.Tests.Infrastructure;
 
 namespace DarElkotb.Tests;
@@ -180,6 +181,56 @@ public class CatalogueTests(StoreApp app)
     Assert.Empty(Titles(page));
     Assert.Contains(NoMatches, page.Text);
     Assert.DoesNotContain(EmptyStore, page.Text);
+  }
+
+  // 4,000 letters, or 2,500 % signs once escaped, are more than SQL Server takes in a LIKE pattern
+  [Theory]
+  [InlineData('a', 251)]
+  [InlineData('a', 4000)]
+  [InlineData('%', 2500)]
+  public async Task A_search_longer_than_any_title_or_Author_matches_nothing(char letter, int length)
+  {
+    await app.Store.ClearBooksAsync();
+    await app.Store.AddBookAsync("أطلس النجوم");
+
+    var page = await OpenCatalogueAsync(search: new string(letter, length));
+
+    Assert.Equal(HttpStatusCode.OK, page.Status);
+    Assert.Empty(Titles(page));
+    Assert.Contains(NoMatches, page.Text);
+  }
+
+  [Fact]
+  public async Task The_longest_Author_name_can_still_be_searched_for()
+  {
+    var name = new string('%', 250);
+    await app.Store.ClearBooksAsync();
+    await app.Store.AddBookAsync("أطلس النجوم", author: name);
+
+    var page = await OpenCatalogueAsync(search: $"  {name}  ");
+
+    Assert.Equal(["أطلس النجوم"], Titles(page));
+  }
+
+  // The text must reach the database whole: cut to the length of a title, it would match
+  [Fact]
+  public async Task One_letter_more_than_a_title_does_not_match_it()
+  {
+    var title = new string('a', 200);
+    await app.Store.ClearBooksAsync();
+    await app.Store.AddBookAsync(title, author: "سلمى");
+
+    var page = await OpenCatalogueAsync(search: title + "b");
+
+    Assert.Empty(Titles(page));
+  }
+
+  [Fact]
+  public async Task The_search_box_takes_no_more_than_the_longest_Author_name()
+  {
+    var page = await OpenCatalogueAsync();
+
+    Assert.Equal("250", page.Document.QuerySelector("input[name=search]")?.GetAttribute("maxlength"));
   }
 
   [Fact]

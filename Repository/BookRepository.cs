@@ -6,6 +6,9 @@ public class BookRepository(ApplicationDbContext context) : GenericRepository<Bo
 {
   private readonly ApplicationDbContext _context = context;
 
+  // An Author's name, the longer of the two searched columns
+  private const int LongestSearchable = 250;
+
   public async Task<IEnumerable<Book>> SearchAsync(string? search, int? categoryId)
   {
     // Nothing runs until ToListAsync, so each condition added here becomes part of the one SQL query
@@ -21,6 +24,11 @@ public class BookRepository(ApplicationDbContext context) : GenericRepository<Bo
     {
       // Contains escapes LIKE's wildcards, so %, _ and [ are searched for as they are typed
       var text = search.Trim();
+
+      // Nothing can contain it, and SQL Server fails on a LIKE pattern over 8,000 bytes
+      if (text.Length > LongestSearchable)
+        return [];
+
       books = books.Where(b => b.Title.Contains(text) || b.Author.Name.Contains(text));
     }
 
