@@ -24,8 +24,7 @@ public class AuthorService(UnitOfRepositories repositories) : IAuthorService
       return false;
 
     Fill(existing, author);
-    await repositories.SaveChangesAsync();
-    return true;
+    return await repositories.SaveUnlessGoneAsync();
   }
 
   public Task<DeletionResult> Delete(int id) =>

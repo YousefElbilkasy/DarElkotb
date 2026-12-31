@@ -20,8 +20,7 @@ public class CategoryService(UnitOfRepositories repositories) : ICategoryService
       return false;
 
     existing.Name = category.Name.Trim();
-    await repositories.SaveChangesAsync();
-    return true;
+    return await repositories.SaveUnlessGoneAsync();
   }
 
   public Task<DeletionResult> Delete(int id) =>

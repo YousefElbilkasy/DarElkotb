@@ -38,20 +38,45 @@ public class UnitOfRepositories(ApplicationDbContext context)
       return DeletionResult.HasBooks;
 
     repository.Delete(entity);
-    return await TrySaveDeletionAsync() ? DeletionResult.Deleted : DeletionResult.HasBooks;
+    try
+    {
+      // False when a Book arrived after the check above
+      return await SaveUnlessRefusedAsync() ? DeletionResult.Deleted : DeletionResult.HasBooks;
+    }
+    catch (DbUpdateConcurrencyException)
+    {
+      // Someone else deleted it after it was found above: a double click, or another Admin
+      return DeletionResult.NotFound;
+    }
   }
 
-  // True when the deletion was saved. A Book can arrive after the check above; the database then
-  // refuses, and that must come back as false. Any other failure must still reach the error page.
-  private async Task<bool> TrySaveDeletionAsync()
+  /// <summary>
+  /// Saves, unless a foreign key forbids it: a row still points at what is being deleted, or
+  /// what is being pointed at has been deleted. False then, and nothing is saved.
+  /// </summary>
+  public async Task<bool> SaveUnlessRefusedAsync()
   {
     try
     {
       await context.SaveChangesAsync();
       return true;
     }
-    // 547 is SQL Server's "a constraint refused this": here, a Book still points at the row
+    // 547 is SQL Server's "a constraint refused this". Any other failure is not caught
     catch (DbUpdateException exception) when (exception.InnerException is SqlException { Number: 547 })
+    {
+      return false;
+    }
+  }
+
+  /// <summary>Saves changes to a row, unless it has been deleted meanwhile: false then.</summary>
+  public async Task<bool> SaveUnlessGoneAsync()
+  {
+    try
+    {
+      await context.SaveChangesAsync();
+      return true;
+    }
+    catch (DbUpdateConcurrencyException)
     {
       return false;
     }

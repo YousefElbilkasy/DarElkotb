@@ -23,8 +23,7 @@ public class PublisherService(UnitOfRepositories repositories) : IPublisherServi
       return false;
 
     Fill(existing, publisher);
-    await repositories.SaveChangesAsync();
-    return true;
+    return await repositories.SaveUnlessGoneAsync();
   }
 
   public Task<DeletionResult> Delete(int id) =>
