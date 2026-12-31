@@ -26,6 +26,9 @@ builder.Services.AddScoped<IDropDownService<Category>, CategoryDropdownService>(
 builder.Services.AddScoped<IDropDownService<Author>, AuthorDropdownService>();
 builder.Services.AddScoped<IDropDownService<Publisher>, PublisherDropdownService>();
 builder.Services.AddScoped<IBookService, BookService>();
+builder.Services.AddScoped<ICategoryService, CategoryService>();
+builder.Services.AddScoped<IPublisherService, PublisherService>();
+builder.Services.AddScoped<IAuthorService, AuthorService>();
 builder.Services.AddScoped<IAccountService, AccountService>();
 builder.Services.AddScoped<UnitOfRepositories>();
 

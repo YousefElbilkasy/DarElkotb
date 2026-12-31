@@ -6,6 +6,11 @@ namespace DarElkotb.Tests;
 [Collection(StoreCollection.Name)]
 public class StoreContentTests(StoreApp app)
 {
+  private static readonly string[] ManagementLists =
+  [
+    "/Categories", "/Categories/Add", "/Publishers", "/Publishers/Add", "/Authors", "/Authors/Add"
+  ];
+
   [Fact]
   public async Task The_home_page_says_the_store_sells_printed_Books_with_Cash_on_Delivery()
   {
@@ -92,7 +97,7 @@ public class StoreContentTests(StoreApp app)
     {
       (app.CreateVisitor(), [.. shoppingPages, "/Accounts/Login", "/Accounts/Register"]),
       (await app.SignInCustomerAsync(), shoppingPages),
-      (await app.SignInAdminAsync(), [.. shoppingPages, "/Books/Add", $"/Books/Edit/{book}"])
+      (await app.SignInAdminAsync(), [.. shoppingPages, "/Books/Add", $"/Books/Edit/{book}", .. ManagementLists])
     };
 
     var pages = new List<(HttpClient, Page)>();

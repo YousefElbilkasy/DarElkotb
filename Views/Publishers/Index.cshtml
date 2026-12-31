@@ -1,0 +1,38 @@
+@model IEnumerable<Publisher>
+@{
+  ViewData["Title"] = "الناشرون";
+}
+
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+      <a asp-action="Add" class="btn btn-success"><i class="bi bi-plus-circle me-1"></i>إضافة ناشر</a>
+    </div>
+
+    @if (!Model.Any())
+    {
+      <p class="text-muted">لا يوجد ناشرون بعد.</p>
+    }
+
+    <ul id="entries" class="list-group shadow-sm">
+      @foreach (var publisher in Model)
+      {
+        <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div class="text-break">
+            <span class="entry-name fw-semibold d-block">@publisher.Name</span>
+            @if (publisher.Address != "")
+            {
+              <span class="small text-muted d-block">@publisher.Address</span>
+            }
+            @if (publisher.ContactEmail != "")
+            {
+              <span class="small text-muted d-block"><bdi dir="ltr">@publisher.ContactEmail</bdi></span>
+            }
+          </div>
+          <partial name="_EntryActions" model="(publisher.Id, publisher.Name)" />
+        </li>
+      }
+    </ul>
+  </div>
+</div>

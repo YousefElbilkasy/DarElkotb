@@ -43,4 +43,49 @@ public class StoreState(IServiceProvider services)
     await using var scope = services.CreateAsyncScope();
     await change(scope.ServiceProvider.GetRequiredService<ApplicationDbContext>());
   }
+
+  /// <summary>Deletes a row without asking the application, so only the database's own rules apply.</summary>
+  public Task DeleteDirectlyAsync<TEntity>(int id) where TEntity : class =>
+    WithDatabaseAsync(context => context.Set<TEntity>()
+      .Where(entity => EF.Property<int>(entity, "Id") == id)
+      .ExecuteDeleteAsync());
+
+  public Task AddAuthorAsync(string name, string portrait) =>
+    WithDatabaseAsync(context =>
+    {
+      context.Authors.Add(new Author { Name = name, ProfileImage = portrait });
+      return context.SaveChangesAsync();
+    });
+
+  /// <summary>
+  /// Adds a Book to a Category, Publisher or Author that already exists. It gets new ones for those not given.
+  /// </summary>
+  public async Task<int> AddBookUnderAsync(
+    string title, int? categoryId = null, int? publisherId = null, int? authorId = null)
+  {
+    var book = new Book
+    {
+      Title = title,
+      Price = 100,
+      CoverImage = "default.svg",
+      PublishDate = new DateTime(2020, 1, 1)
+    };
+
+    if (categoryId is { } category) book.CategoryId = category;
+    else book.Category = new Category { Name = $"تصنيف {title}" };
+
+    if (publisherId is { } publisher) book.PublisherId = publisher;
+    else book.Publisher = new Publisher { Name = $"ناشر {title}" };
+
+    if (authorId is { } author) book.AuthorId = author;
+    else book.Author = new Author { Name = $"مؤلف {title}" };
+
+    await WithDatabaseAsync(context =>
+    {
+      context.Books.Add(book);
+      return context.SaveChangesAsync();
+    });
+
+    return book.Id;
+  }
 }

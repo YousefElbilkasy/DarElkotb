@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace DarElkotb.Controllers;
 
@@ -55,17 +57,20 @@ public class BooksController(
   [ValidateAntiForgeryToken]
   public async Task<ActionResult> Add(AddBookViewModel model)
   {
-    if (!ModelState.IsValid)
+    (model.Authors, model.Publishers, model.Categories) =
+      await LoadChoicesAsync(model.AuthorId, model.PublisherId, model.CategoryId);
+
+    if (ModelState.IsValid)
     {
-      model.Authors = await authorDropDownService.GetSelectList();
-      model.Categories = await categoryDropDownService.GetSelectList();
-      model.Publishers = await publisherDropDownService.GetSelectList();
-      return View(model);
+      if (await bookService.Add(model))
+        return RedirectToAction(nameof(Index));
+
+      // A choice was deleted while saving: loading the lists again says which one
+      (model.Authors, model.Publishers, model.Categories) =
+        await LoadChoicesAsync(model.AuthorId, model.PublisherId, model.CategoryId);
     }
 
-    await bookService.Add(model);
-
-    return RedirectToAction(nameof(Index));
+    return View(model);
   }
 
   [HttpGet]
@@ -112,18 +117,22 @@ public class BooksController(
   [ValidateAntiForgeryToken]
   public async Task<ActionResult> Edit(EditBookViewModel model)
   {
-    if (!ModelState.IsValid)
+    // Read before saving: after a refused save, the Book in memory names a cover that was not kept
+    model.CoverImageUrl = (await bookService.GetById(model.Id))?.CoverImage;
+    (model.Authors, model.Publishers, model.Categories) =
+      await LoadChoicesAsync(model.AuthorId, model.PublisherId, model.CategoryId);
+
+    if (ModelState.IsValid)
     {
-      model.Authors = await authorDropDownService.GetSelectList();
-      model.Categories = await categoryDropDownService.GetSelectList();
-      model.Publishers = await publisherDropDownService.GetSelectList();
-      model.CoverImageUrl = (await bookService.GetById(model.Id))?.CoverImage;
-      return View(model);
+      if (await bookService.Update(model))
+        return RedirectToAction(nameof(Index));
+
+      // A choice was deleted while saving: loading the lists again says which one
+      (model.Authors, model.Publishers, model.Categories) =
+        await LoadChoicesAsync(model.AuthorId, model.PublisherId, model.CategoryId);
     }
 
-    await bookService.Update(model);
-
-    return RedirectToAction(nameof(Index));
+    return View(model);
   }
 
   // POST: BooksController/Delete/5
@@ -135,5 +144,30 @@ public class BooksController(
     await bookService.Delete(id);
 
     return RedirectToAction(nameof(Index));
+  }
+
+  // The lists a Book form offers, with a message beside each choice that is no longer in its list
+  private async Task<(
+    IEnumerable<SelectListItem> Authors,
+    IEnumerable<SelectListItem> Publishers,
+    IEnumerable<SelectListItem> Categories)> LoadChoicesAsync(int authorId, int publisherId, int categoryId)
+  {
+    var authors = await authorDropDownService.GetSelectList();
+    var publishers = await publisherDropDownService.GetSelectList();
+    var categories = await categoryDropDownService.GetSelectList();
+
+    RequireListed("AuthorId", authorId, authors, "المؤلف المختار لم يعد موجودًا. اختر غيره.");
+    RequireListed("PublisherId", publisherId, publishers, "الناشر المختار لم يعد موجودًا. اختر غيره.");
+    RequireListed("CategoryId", categoryId, categories, "التصنيف المختار لم يعد موجودًا. اختر غيره.");
+
+    return (authors, publishers, categories);
+  }
+
+  private void RequireListed(string field, int id, IEnumerable<SelectListItem> list, string message)
+  {
+    // A field that already has an error, such as one left unchosen, keeps that one
+    if (ModelState.GetFieldValidationState(field) != ModelValidationState.Invalid
+      && list.All(item => item.Value != id.ToString()))
+      ModelState.AddModelError(field, message);
   }
 }
