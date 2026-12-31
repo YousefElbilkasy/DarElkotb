@@ -1,4 +1,4 @@
-@model IEnumerable<BookCardForIndexViewModel>
+@model BookCatalogueViewModel
 @{
   ViewData["Title"] = "الكتب";
 }
@@ -134,37 +134,35 @@
   </div>
 </div>
 
-<!-- Search and Filter Section -->
-<div class="search-filter-section">
-  <div class="row align-items-center">
-    <div class="col-md-6">
-      <div class="input-group">
-        <span class="input-group-text bg-white border-0">
-          <i class="bi bi-search text-muted"></i>
-        </span>
-        <input type="text" class="form-control border-0 shadow-sm" placeholder="ابحث عن كتاب، مؤلف، أو ناشر...">
-      </div>
+<!-- Search and Filter Section: a GET form, so the address carries the choice -->
+<form method="get" asp-action="Index" class="search-filter-section" role="search">
+  <div class="row g-3 align-items-end">
+    <div class="col-12 col-md">
+      <label for="search" class="form-label">ابحث بعنوان الكتاب أو اسم المؤلف</label>
+      <input type="search" id="search" name="search" value="@Model.Search" maxlength="250" class="form-control shadow-sm">
     </div>
-    <div class="col-md-6 mt-3 mt-md-0">
-      <div class="d-flex gap-2 justify-content-md-end">
-        <select class="form-select border-0 shadow-sm" style="max-width: 150px;">
-          <option>جميع التصنيفات</option>
-          <option>الأدب</option>
-          <option>العلوم</option>
-          <option>التاريخ</option>
-        </select>
-        <button class="btn btn-outline-primary">
-          <i class="bi bi-funnel"></i>
-        </button>
-      </div>
+    <div class="col-12 col-md-3">
+      <label for="categoryId" class="form-label">التصنيف</label>
+      <select id="categoryId" name="categoryId" asp-for="CategoryId" asp-items="Model.Categories" class="form-select shadow-sm">
+        <option value="">جميع التصنيفات</option>
+      </select>
+    </div>
+    <div class="col-12 col-md-auto d-flex gap-2">
+      <button type="submit" class="btn btn-primary">
+        <i class="bi bi-search me-1"></i>بحث
+      </button>
+      @if (Model.IsNarrowed)
+      {
+        <a asp-action="Index" class="btn btn-outline-secondary">عرض كل الكتب</a>
+      }
     </div>
   </div>
-</div>
+</form>
 
 <!-- Books Grid -->
 <div class="books-grid">
   <div class="row g-4">
-    @foreach (var book in Model)
+    @foreach (var book in Model.Books)
     {
       <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
         <div class="book-card position-relative">
@@ -219,21 +217,28 @@
   </div>
 </div>
 
-<!-- Empty State (if no books) -->
-@if (!Model.Any())
+<!-- Empty State: nothing matched, or the store has no Books at all -->
+@if (!Model.Books.Any())
 {
   <div class="text-center py-5">
     <div class="mb-4">
       <i class="bi bi-book display-1 text-muted opacity-50"></i>
     </div>
-    <h3 class="text-muted mb-3">لا توجد كتب متاحة حالياً</h3>
-    <p class="text-muted mb-4">نعمل على إضافة المزيد من الكتب الرائعة قريباً</p>
-    @if (User.IsInRole(nameof(Role.Admin)))
+    @if (Model.IsNarrowed)
     {
-      <a class="btn add-book-btn text-white" asp-action="Add">
-        <i class="bi bi-plus-circle me-2"></i>
-        أضف أول كتاب
-      </a>
+      <h2 class="h3 text-muted mb-3">لا توجد كتب مطابقة</h2>
+      <p class="text-muted mb-4">جرّب كلمة أخرى أو تصنيفًا آخر.</p>
+    }
+    else
+    {
+      <h2 class="h3 text-muted mb-3">لا توجد كتب في المتجر بعد</h2>
+      @if (User.IsInRole(nameof(Role.Admin)))
+      {
+        <a class="btn add-book-btn text-white" asp-action="Add">
+          <i class="bi bi-plus-circle me-2"></i>
+          أضف أول كتاب
+        </a>
+      }
     }
   </div>
 }
@@ -265,25 +270,5 @@
         });
       }
     });
-    
-    // Simple search functionality
-    const searchInput = document.querySelector('input[placeholder*="ابحث"]');
-    if (searchInput) {
-      searchInput.addEventListener('input', function() {
-        const searchTerm = this.value.toLowerCase();
-        const bookCards = document.querySelectorAll('.book-card');
-        
-        bookCards.forEach(card => {
-          const title = card.querySelector('.card-title').textContent.toLowerCase();
-          const author = card.querySelector('.book-meta span').textContent.toLowerCase();
-          
-          if (title.includes(searchTerm) || author.includes(searchTerm)) {
-            card.closest('.col-xl-3').style.display = 'block';
-          } else {
-            card.closest('.col-xl-3').style.display = 'none';
-          }
-        });
-      });
-    }
   });
 </script>

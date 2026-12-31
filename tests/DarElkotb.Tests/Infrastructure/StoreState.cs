@@ -14,9 +14,15 @@ public class StoreState(IServiceProvider services)
   public Task ClearBooksAsync() =>
     WithDatabaseAsync(context => context.Books.ExecuteDeleteAsync());
 
-  /// <summary>Adds a Book with an Author, Publisher and Category of its own.</summary>
-  public async Task<int> AddBookAsync(string title, decimal price = 100)
+  /// <summary>
+  /// Adds a Book with an Author, Publisher and Category of its own. Books given the same
+  /// <paramref name="category"/> share it.
+  /// </summary>
+  public async Task<int> AddBookAsync(string title, decimal price = 100, string? author = null, string? category = null)
   {
+    author ??= $"مؤلف {title}";
+    category ??= $"تصنيف {title}";
+
     var book = new Book
     {
       Title = title,
@@ -24,13 +30,14 @@ public class StoreState(IServiceProvider services)
       Price = price,
       CoverImage = "default.svg",
       PublishDate = new DateTime(2020, 1, 1),
-      Author = new Author { Name = $"مؤلف {title}" },
-      Publisher = new Publisher { Name = $"ناشر {title}" },
-      Category = new Category { Name = $"تصنيف {title}" }
+      Author = new Author { Name = author },
+      Publisher = new Publisher { Name = $"ناشر {title}" }
     };
 
     await WithDatabaseAsync(async context =>
     {
+      book.Category = await context.Categories.FirstOrDefaultAsync(c => c.Name == category)
+        ?? new Category { Name = category };
       context.Books.Add(book);
       return await context.SaveChangesAsync();
     });

@@ -7,7 +7,8 @@ public class BookService(IWebHostEnvironment webHostEnvironment, UnitOfRepositor
 {
   private readonly string _imagePath = $"{webHostEnvironment.WebRootPath}/{ImageFolderSettings.ImageFolder}";
 
-  public async Task<IEnumerable<Book>> GetAll() => await repositories.Books.GetAllAsync();
+  public async Task<IEnumerable<Book>> Search(string? search, int? categoryId) =>
+    await repositories.Books.SearchAsync(search, categoryId);
 
   public async Task Add(AddBookViewModel book)
   {

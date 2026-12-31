@@ -2,7 +2,8 @@ namespace DarElkotb.RepositoryContract;
 
 public interface IBookRepository
 {
-  Task<IEnumerable<Book>> GetAllAsync();
+  /// <summary>Books of the Category whose title or Author contains the text; a null or blank value narrows nothing.</summary>
+  Task<IEnumerable<Book>> SearchAsync(string? search, int? categoryId);
   Task<Book?> GetByIdAsync(int id);
   Task AddAsync(Book entity);
   void Update(Book entity);
